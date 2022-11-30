@@ -1,4 +1,4 @@
-<details open>
+<details>
   <summary><b>Environment</b></summary><br>
 
  Environment, like the name suggest, is similar to the concept of closure in ECMAScript. Everytime a Canvas is created from environment, it gets the configuration from environment itself. All the getter setter methods in environment except canvas are also available in Canvas component. For example, if you want different width and height for each canvas, you can set it on canvas itself.
@@ -235,23 +235,76 @@
 </details>
 
 <details>
-  <summary><b>Canvas</b></summary>
+  <summary><b>Canvas</b></summary><br>
+
+Canvas is a logical component which houses a visualization by taking multiple variable in different encoding channel. Canvas manages lifecycle of many other logical component and exposes one consistent interface for creation of chart. Canvas is intialized from environment with settings from environment and singleton dependencies.
+
+#
   
-  ### canvas
-  Returns an instance which can be used to create a visualization. All canvases created from the same environment will get all the configurations passed in that environment.
+  ### rows
+  Gets or sets an array of fields which will be used to create the left and right facets and axis.
 
   * Syntax
 
-  ```js
-   canvas()
+  When used as a setter,
+  ```javascript
+   rows(fieldsArr)
+  ```
+
+  When used as a getter,
+  ```javascript
+   rows()
   ```
 
   * Usage
-  ```js
-   (async () => {
-     const env = await muze(); // Creates an environment
-     const canvas = env.canvas(); // Returns an instance of canvas
-   })();
+
+  When used as a setter,
+  ```javascript
+    const env = await muze();
+    const canvas = env.canvas();
+    canvas.rows(['Acceleration']);
+  ```
+
+  When used as a getter,
+  ```javascript
+    const env = await muze();
+    const canvas = env.canvas();
+    canvas.rows(['Acceleration']);
+    canvas.rows();
+  ```
+
+#
+  
+  ### columns
+  Gets or sets an array of fields which will be used to create the top and bottom facets and axis.
+
+  * Syntax
+
+  When used as a setter,
+  ```javascript
+   columns(fieldsArr)
+  ```
+
+  When used as a getter,
+  ```javascript
+   columns()
+  ```
+
+  * Usage
+
+  When used as a setter,
+  ```javascript
+    const env = await muze();
+    const canvas = env.canvas();
+    canvas.columns(['Horsepower']);
+  ```
+
+  When used as a getter,
+  ```javascript
+    const env = await muze();
+    const canvas = env.canvas();
+    canvas.columns(['Horsepower']);
+    canvas.columns();
   ```
 </details>
 
