@@ -26,7 +26,7 @@
 #  
 
   ### data
-  Gets or sets a DataModel instance in the environment.
+  Gets or sets a DataModel instance in the environment
 
   * Syntax
 
@@ -54,7 +54,7 @@
   ```javascript
     const env = await muze(); // Creates an environment
     env.data(dm); // Sets the datamodel instance
-    const returnDm = env.data(); // Gets the datamodel instance from the environment.
+    const returnDm = env.data(); // Gets the datamodel instance from the environment
   ```
 
 #  
@@ -207,7 +207,7 @@
   When used as a setter,
   ```javascript
     const env = await muze(); // Creates an environment
-    const canvas = env.canvas(); // Creates an instance of canvas.
+    const canvas = env.canvas(); // Creates an instance of canvas
     canvas.config({
      showHeaders: true,
      axes: {
@@ -221,7 +221,7 @@
   When used as a getter,
   ```javascript
     const env = await muze(); // Creates an environment
-    const canvas = env.canvas(); // Creates an instance of canvas.
+    const canvas = env.canvas(); // Creates an instance of canvas
     canvas.config({
      showHeaders: true,
      axes: {
