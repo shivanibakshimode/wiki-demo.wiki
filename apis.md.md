@@ -1,6 +1,10 @@
-<details>
-  <summary><b>Environment</b></summary>
-  
+<details open>
+  <summary><b>Environment</b></summary><br>
+
+ Environment, like the name suggest, is similar to the concept of closure in ECMAScript. Everytime a Canvas is created from environment, it gets the configuration from environment itself. All the getter setter methods in environment except canvas are also available in Canvas component. For example, if you want different width and height for each canvas, you can set it on canvas itself.
+
+#  
+
   ### canvas
   Returns an instance which can be used to create a visualization. All canvases created from the same environment will get all the configurations passed in that environment.
 
@@ -18,6 +22,8 @@
      const canvas = env.canvas(); // Returns an instance of canvas
    })();
   ```
+
+#  
 
   ### data
   Gets or sets a DataModel instance in the environment.
@@ -51,6 +57,8 @@
     const returnDm = env.data(); // Gets the datamodel instance from the environment.
   ```
 
+#  
+
   ### width
   Gets or sets the width of the chart. If width is not passed, then the width of the mountPoint is used.
 
@@ -80,6 +88,8 @@
     env.width(500); // Sets the width
     const width = env.width(); Gets the width
   ```
+
+#  
 
   ### height
   Gets or sets the height of the chart. If height is not passed, then the height of the mountPoint is used.
@@ -111,6 +121,8 @@
     const height = env.height(); Gets the height
   ```
 
+#  
+
   ### minUnitWidth
   Gets or sets the minimum unit width of the chart. When a faceted visualization is created using muze, it consists of multiple charts which are called visual units. minUnitWidth is the minimum horizontal space each chart is allocated during space allocation.
 
@@ -141,6 +153,8 @@
     const minWidth = env.minUnitWidth(); // Gets the minimum unit width
   ```
 
+#  
+
   ### minUnitHeight
   Gets or sets the minimum unit height of the chart. When a faceted visualization is created using muze, it consists of multiple charts which are called visual units. minUnitHeight is the minimum vertical space each chart is allocated during space allocation.
 
@@ -170,6 +184,8 @@
     env.minUnitHeight(200); // Sets the minimum unit height
     const minHeight = env.minUnitHeight(); // Gets the minimum unit height
   ```
+
+#  
 
   ### config
   Gets or sets the configuration of canvases. Each canvas created from the same environment will share the configuration passed to that environment. When configuration is passed, then it is merged with the default configuration and set to canvas.
