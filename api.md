@@ -756,6 +756,7 @@ Layers can be configured using the following api,
   ```
 
   * Usage
+
   ```javascript
    const layerFactory = muze.layerFactory;
    layerFactory.composeLayers('tickPoint', [{
@@ -850,12 +851,13 @@ To access operators,
 
   * Syntax
 
-  ```js
+  ```javascript
    canvas()
   ```
 
   * Usage
-  ```js
+
+  ```javascript
    (async () => {
      const env = await muze(); // Creates an environment
      const canvas = env.canvas(); // Returns an instance of canvas
@@ -864,61 +866,265 @@ To access operators,
 </details>
 
 <details>
-  <summary><b>Action Model</b></summary>
+  <summary><b>Action Model</b></summary><br>
+
+ActionModel is responsible for registering physical, behavioural actions, side effects and the mapping between them.
+
+To get access to ActionModel,
+```javascript
+ const ActionModel = muze.ActionModel;
+ ActionModel.registerPhysicalBehaviouralMap({..}); 
+```
+
+#
   
-  ### canvas
-  Returns an instance which can be used to create a visualization. All canvases created from the same environment will get all the configurations passed in that environment.
+  ### for
+  Takes an array of canvas instances on which further actions will be performed like registering actions, side effects or enabling interactivity between them.
 
   * Syntax
 
-  ```js
-   canvas()
+  ```javascript
+   for(...canvases)
   ```
 
   * Usage
-  ```js
-   (async () => {
-     const env = await muze(); // Creates an environment
-     const canvas = env.canvas(); // Returns an instance of canvas
-   })();
+
+  ```javascript
+   const ActionModel = muze.ActionModel;
+   // for method attaches the canvases in action model where registration of actions
+   // and side effects will be done.
+   ActionModel.for(canvases)
+     .registerSideEffects(...sideEffects); 
+  ```
+
+#
+  
+  ### enableCrossInteractivity
+  By default cross interactivity is disabled between multiple canvases. This method enables cross interaction between the canvases so that any action happening in one canvas gets dispatched on other canvases as well. An optional object can also be passed which is used to configure the cross interactions between canvases.
+
+  * Syntax
+
+  ```javascript
+   enableCrossInteractivity(crossInteractionConfig?: object)
+  ```
+
+  * Usage
+
+  ```javascript
+   const ActionModel = muze.ActionModel;
+   ActionModel.for(canvas1, canvas2).enableCrossInteractivity();
+  ```
+
+#
+  
+  ### registerPhysicalActions
+  Registers physical actions on the canvases. It takes an object with key as the name of action and value having the definition of the action.
+
+  * Syntax
+
+  ```javascript
+   registerPhysicalActions(physicalAction)
+  ```
+
+  * Usage
+
+  ```javascript
+   const utils = muze.utils;
+   const hoverAction = (firebolt) => (targetElement) => {
+     targetElement.on('mousemove', function (args) {
+       const context = firebolt.context;
+       const event = utils.getEvent();
+       // Get the x and y position relative to the dom container of the visual unit
+       // where the dom event has occured.
+       const pos = utils.getClientPoint(context.getDrawingContext().svgContainer, event);
+       // Get the data of the plot nearest to the x and y position
+       const payload = firebolt.getPayloadFromEvent(ACTION_NAMES.HOVER, pos, {
+         data: args,
+         event,
+       });
+       // Trigger a physical action with it's name and payload
+       firebolt.triggerPhysicalAction('hover', payload);
+     });
+   };
+   ActionModel.for(canvas)
+     .registerPhysicalActions({
+         hover: hoverAction
+     });
+  ```
+
+#
+  
+  ### registerPhysicalBehaviouralMap
+  Registers the mapping of physical and behavioural actions. This mapping is used to establish which behavioural actions should be dispatched on trigger of any physical actions.
+
+  * Syntax
+
+  ```javascript
+   registerPhysicalBehaviouralMap(map)
+  ```
+
+  * Usage
+
+  ```javascript
+   ActionModel.registerPhysicalBehaviouralMap({
+     ctrlClick: {
+       behaviours: ['select']
+       touch: false // An optional attribute which tells if it is needed to be registered
+         // on touch devices or not. By default it is true
+     }
+   });
+  ```
+
+#
+  
+  ### registerBehaviouralActions
+  Registers behavioural actions on the canvases. It takes definitions of the behavioural actions and registers them on the canvases. Every behavioural action must inherit the GenericBehaviour or VolatileBehaviour or PersistentBehaviour class.
+
+  * Syntax
+
+  ```javascript
+   registerBehaviouralActions(...actions)
+  ```
+
+  * Usage
+
+  ```javascript
+   ActionModel.for(canvas).registerBehaviouralActions(
+    class SingleSelectBehaviour extends GenericBehaviour {
+       static formalName() {
+         return "singleSelect";
+       }
+       setSelectionSet(addSet, selectionSet) {
+         if (addSet === null || !addSet.length) {
+            selectionSet.reset();
+         } else {
+            selectionSet.reset();
+            selectionSet.add(addSet);
+         }
+       }
+   });
+  ```
+
+#
+  
+  ### registerSideEffects
+  Registers the side effects on the registered canvases. It takes definitions of side effects and registers them on the canvases.
+
+  * Syntax
+
+  ```javascript
+   registerSideEffects(...sideEffects)
+  ```
+
+  * Usage
+
+  ```javascript
+   const canvas = env.canvas();
+   muze.ActionModel.for(canvas).registerSideEffects(
+      class StrokeSideEffect extends SurrogateSideEffect {
+         static formalName() {
+            return "stroke-effect";
+         }
+         apply(selectionSet) {
+            const { completeSet, mergedExit, mergedEnter } = selectionSet;
+            const context = this.firebolt.context;
+            const layers = context.layers();
+            layers.forEach((layer) => {
+              const enterElements = layer.getPlotElementsFromSet(
+                 mergedEnter.uids
+              );
+              const exitElements = layer.getPlotElementsFromSet(
+                 mergedExit.uids
+              );
+            });
+         }
+         static target() {
+            return "visual-unit";
+         }
+      }
+   );
+  ```
+
+#
+  
+  ### dissociateBehaviour
+  Breaks the link between behavioural actions and physical actions. It takes an array of behavioural action and it's physical action.
+
+  * Syntax
+
+  ```javascript
+   dissociateBehaviour(...maps)
+  ```
+
+  * Usage
+
+  ```javascript
+   ActionModel.for(canvas).dissociateBehaviour(
+     ["select", "click"],
+     ["highlight", "hover"]
+   );
   ```
 </details>
 
 <details>
-  <summary><b>Firebolt</b></summary>
+  <summary><b>Firebolt</b></summary><br>
+
+Firebolt is responsible for dispatching behavioural actions when physical actions trigger like mouseclick, mouseover, etc. It also stores the entry and exit set of every behavioural action.
+
+#
   
-  ### canvas
-  Returns an instance which can be used to create a visualization. All canvases created from the same environment will get all the configurations passed in that environment.
+  ### dispatchBehaviour
+  Dispatches a behavioural action with a payload. It takes the name of the behavioural action and a payload object which contains the criteria and an optional array of side effects which determines what side effects are going to be shown in the canvas. Dispatching a behavioural action also triggers propagation in the DataModel graph.
 
   * Syntax
 
-  ```js
-   canvas()
+  ```javascript
+   dispatchBehaviour(behaviour, payload)
   ```
 
   * Usage
-  ```js
-   (async () => {
-     const env = await muze(); // Creates an environment
-     const canvas = env.canvas(); // Returns an instance of canvas
-   })();
+
+  ```javascript
+   // Get the firebolt instance of the canvas
+   const firebolt = canvas.firebolt();
+   // Dispatch a select behaviour
+   firebolt.dispatchBehaviour('brush', {
+     // Selects all the rows with Acceleration having range between 12 and 14.
+     criteria: {
+       range: {
+         Acceleration: [12, 14]
+       }
+     }
+   });
+
+   // Or it can also be passed an array of side effects in the payload
+   // Dispatch a select behaviour with only tooltip as side effect.
+   firebolt.dispatchBehaviour('select', {
+     criteria: {
+       dimensions: {
+         Cylinders: ['5']
+       }
+     },
+     sideEffects: ['tooltip']
+   });
   ```
 </details>
 
 <details>
-  <summary><b>Sorting Direct Manipulation</b></summary>
+  <summary><b>Sorting Direct Manipulation</b></summary><br>
   
   ### canvas
   Returns an instance which can be used to create a visualization. All canvases created from the same environment will get all the configurations passed in that environment.
 
   * Syntax
 
-  ```js
+  ```javascript
    canvas()
   ```
 
   * Usage
-  ```js
+
+  ```javascript
    (async () => {
      const env = await muze(); // Creates an environment
      const canvas = env.canvas(); // Returns an instance of canvas
