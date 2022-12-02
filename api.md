@@ -3,6 +3,12 @@
 
  Environment, like the name suggest, is similar to the concept of closure in ECMAScript. Everytime a Canvas is created from environment, it gets the configuration from environment itself. All the getter setter methods in environment except canvas are also available in Canvas component. For example, if you want different width and height for each canvas, you can set it on canvas itself.
 
+```javascript
+ (async () => {
+   const env = await muze(); // Create an environment
+ })();
+```
+
 #  
 
   ### canvas
@@ -17,10 +23,7 @@
   * Usage
 
   ```javascript
-   (async () => {
-     const env = await muze(); // Creates an environment
-     const canvas = env.canvas(); // Returns an instance of canvas
-   })();
+   const canvas = env.canvas(); // Return a canvas instance
   ```
 
 #  
@@ -34,6 +37,11 @@
   ```javascript
    data(data)
   ```
+  
+  > 
+     - data  
+        required: true  
+        type: DataModel  
 
   When used as a getter,
   ```javascript
@@ -44,17 +52,23 @@
 
   When used as a setter,
   ```javascript
-    (async () => {
-     const env = await muze(); // Creates an environment
-     env.data(dm)
-    })();
+   const parsedData = await DataModel.loadData(data, [
+     {
+        name: "A",
+        type: "dimension",
+     },
+     {
+        name: "B",
+        type: "measure",
+     },
+   ]);
+   const dm = new DataModel(parsedData); // Create a datamodel instance
+   env.data(dm); // Set the datamodel instance
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze(); // Creates an environment
-    env.data(dm); // Sets the datamodel instance
-    const returnDm = env.data(); // Gets the datamodel instance from the environment
+   const returnDm = env.data(); // Get the datamodel instance from the environment
   ```
 
 #  
@@ -69,6 +83,11 @@
    width(width)
   ```
 
+  > 
+     - width  
+        required: true  
+        type: number  
+
   When used as a getter,
   ```javascript
    width()
@@ -78,15 +97,12 @@
 
   When used as a setter,
   ```javascript
-    const env = await muze(); // Creates an environment
-    env.width(500); // Sets the width
+    env.width(500); // Set the width
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze(); // Creates an environment
-    env.width(500); // Sets the width
-    const width = env.width(); Gets the width
+    const width = env.width(); // Get the width
   ```
 
 #  
@@ -101,6 +117,11 @@
    height(height)
   ```
 
+  > 
+     - height  
+        required: true  
+        type: number  
+
   When used as a getter,
   ```javascript
    height()
@@ -110,15 +131,12 @@
 
   When used as a setter,
   ```javascript
-    const env = await muze(); // Creates an environment
-    env.height(500); // Sets the height
+    env.height(500); // Set the height
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze(); // Creates an environment
-    env.height(500); // Sets the height
-    const height = env.height(); Gets the height
+    const height = env.height(); // Get the height
   ```
 
 #  
@@ -133,6 +151,13 @@
    minUnitWidth(mintUnitWidth)
   ```
 
+  > 
+     - minUnitWidth  
+        required: true  
+        type: number  
+        default: 150  
+        description: Minimum width of each visual unit  
+
   When used as a getter,
   ```javascript
    minUnitWidth()
@@ -142,16 +167,15 @@
 
   When used as a setter,
   ```javascript
-    const env = await muze(); // Creates an environment
-    env.minUnitWidth(200); // Sets the minimum unit width
+    env.minUnitWidth(200); // Set the minimum unit width
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze(); // Creates an environment
-    env.minUnitWidth(200); // Sets the minimum unit width
-    const minWidth = env.minUnitWidth(); // Gets the minimum unit width
+    const minWidth = env.minUnitWidth(); // Get the minimum unit width
   ```
+
+> Increasing minimum unit width beyond a certain value may add scrolling in chart because greater the minimum unit width the less number of units can be shown in a single view.
 
 #  
 
@@ -165,6 +189,13 @@
    minUnitHeight(minUnitHeight)
   ```
 
+  > 
+     - minUnitHeight  
+        required: true  
+        type: number  
+        default: 150  
+        description: Minimum height of each visual unit  
+
   When used as a getter,
   ```javascript
    minUnitHeight()
@@ -174,16 +205,15 @@
 
   When used as a setter,
   ```javascript
-    const env = await muze(); // Creates an environment
-    env.minUnitHeight(200); // Sets the minimum unit height
+    env.minUnitHeight(200); // Set the minimum unit height
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze(); // Creates an environment
-    env.minUnitHeight(200); // Sets the minimum unit height
-    const minHeight = env.minUnitHeight(); // Gets the minimum unit height
+    const minHeight = env.minUnitHeight(); // Get the minimum unit height
   ```
+
+> Increasing minimum unit height beyond a certain value may add scrolling in chart because greater the minimum unit height the less number of units can be shown in a single view.
 
 #  
 
@@ -206,31 +236,20 @@
 
   When used as a setter,
   ```javascript
-    const env = await muze(); // Creates an environment
-    const canvas = env.canvas(); // Creates an instance of canvas
-    canvas.config({
+   // Set the config for the environment
+   env.config({
      showHeaders: true,
      axes: {
       x: {
        show: false
       }
      }
-    });
+   });
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze(); // Creates an environment
-    const canvas = env.canvas(); // Creates an instance of canvas
-    canvas.config({
-     showHeaders: true,
-     axes: {
-      x: {
-       show: false
-      }
-     }
-    });
-    canvas.config(); // Gets the config
+    const config = env.config(); // Get the config
   ```
 </details>
 
@@ -257,6 +276,28 @@ To create an instance of canvas,
    rows(fieldsArr)
   ```
 
+  > 
+     - fieldsArr  
+        required: true  
+        type: Array<fieldInf | string>  
+        description: Array of fields required to create the left and right part of the chart 
+
+  > 
+     - fieldInf
+        required: true
+        type: Object { field: field, as: as }
+        description: Contains the scale type and name of the field
+
+  >
+     - field:
+        required: true
+        type: string
+        description: Name of the field
+     - as:
+        required: false
+        type: string
+        description: Determines the scale type to be used for this field. Supported values are discrete and continuous
+
   When used as a getter,
   ```javascript
    rows()
@@ -266,17 +307,19 @@ To create an instance of canvas,
 
   When used as a setter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.rows(['Acceleration']);
+    canvas.rows(['Acceleration']); // Set rows of type Array<string>  
+    // or
+    canvas.rows([{ field: "Quantity", as: "continuous" }]); // Set rows of type Array<fieldInf>  
   ```
+  
+> Alternatively, a nested array can also be passed in arguments which will contain two arrays. First array of fields will be used for creating the left facets and axis and the second array will be used for creating the right facets and axis.
+>   ```javascript
+>    canvas.rows([['Horsepower'], [ 'Acceleration']]); // Dual y-axis with horsepower in the left and acceleration in the right
+>   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.rows(['Acceleration']);
-    canvas.rows();
+    const rows = canvas.rows(); // Get rows
   ```
 
 #
@@ -291,6 +334,28 @@ To create an instance of canvas,
    columns(fieldsArr)
   ```
 
+  > 
+     - fieldsArr  
+        required: true  
+        type: Array<fieldInf | string>  
+        description: Array of fields required to create the top and bottom part of the chart 
+
+  > 
+     - fieldInf
+        required: true
+        type: Object { field: field, as: as }
+        description: Contains the scale type and name of the field
+
+  >
+     - field:
+        required: true
+        type: string
+        description: Name of the field
+     - as:
+        required: false
+        type: string
+        description: Determines the scale type to be used for this field. Supported values are discrete and continuous
+
   When used as a getter,
   ```javascript
    columns()
@@ -300,17 +365,19 @@ To create an instance of canvas,
 
   When used as a setter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.columns(['Horsepower']);
+    canvas.columns(['Horsepower']); // Set columns of type Array<string>  
+    // or
+    canvas.columns([{ field: "Region", as: "discrete" }]); // Set columns of type Array<fieldInf>  
   ```
+
+>   Alternatively, a nested array can also be passed in arguments which will contain two arrays. First array of fields will be used for creating the left facets and axis and the second array will be used for creating the right facets and axis.
+>   ```javascript
+>    canvas.columns([['Year'], [ 'Year']]); // Set year field in the top and bottom axis
+>   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.columns(['Horsepower']);
-    canvas.columns();
+    const columns = canvas.columns(); // Get columns
   ```
 
 #
@@ -325,6 +392,13 @@ To create an instance of canvas,
    color(colorField)
   ```
 
+  > 
+     - colorField  
+        required: true  
+        type: string  
+        description: Name of the field used to derive the color of the data plots 
+
+
   When used as a getter,
   ```javascript
    color()
@@ -335,37 +409,65 @@ To create an instance of canvas,
    color(colorConfig)
   ```
 
+  > 
+     - colorConfig  
+        required: true  
+        type: Object { field: field, as: as, range: range, step: step, stops: stops, domain: domain }  
+        description: Object containing the name of the color field and other configurations  
+
+  >
+     - field:  
+        required: true  
+        type: string  
+        description: Name of the color field  
+     - as:  
+        required: false  
+        type: string  
+        description: Determines the scale type. Can be discrete/continuous  
+     - range:  
+        required: false  
+        type: Array<string> | string  
+        description: An array of color strings or name of the color scheme present in Muze  
+     - step:  
+        required: false  
+        type: boolean  
+        default: false  
+        description: Creates a step legend  
+     - stops:  
+        required: false  
+        type: number  
+        default: 5  
+        description: Number of stops. This is only valid when step is true
+     - domain:  
+        required: false  
+        type: Array<number>  
+        description: If specified, it overrides the default color domain which is calculated from the original values in the datamodel
+
   * Usage
 
   When used as a setter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.color('Origin');
+    canvas.color('Origin'); // Set canvas color
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.color('Origin');
-    canvas.color();
+    const color = canvas.color(); // Get canvas color
   ```
 
   When passed an object,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.color({
+   // Set canvas color by passing an object with field and step
+   canvas.color({
      field: 'Acceleration',
      step: true
-    });
+   });
   ```
 
 #
   
   ### size
-  Gets or sets a field in the canvas which will be used to derive the size of the plots with respect to the data value. Setting a size field automatically creates a size legend in canvas. Size field is only supported in point, line, bar and arc layer.
+  Gets or sets a field in the canvas which will be used to derive the size of the plots with respect to the data value. Setting a size field automatically creates a size legend in canvas.
 
   * Syntax
 
@@ -373,6 +475,12 @@ To create an instance of canvas,
   ```javascript
    size(sizeField)
   ```
+
+  > 
+     - sizeField  
+        required: true  
+        type: string  
+        description: Name of size field  
 
   When used as a getter,
   ```javascript
@@ -384,31 +492,48 @@ To create an instance of canvas,
    size(sizeConfig)
   ```
 
+  > 
+     - sizeConfig  
+        required: true  
+        type: Object { field: field, as: as, range: range, domain: domain }  
+        description: Size field configuration  
+
+  >
+     - field:  
+        required: true  
+        type: string  
+        description: Name of the size field  
+     - as:  
+        required: false  
+        type: string  
+        description: Determines the scale type. Can be discrete/continuous  
+     - range:  
+        required: false  
+        type: Array<number>  
+        description: An array of size values  
+     - domain:  
+        required: false  
+        type: Array<number>  
+        description: If specified, it overrides the default size domain which is calculated from the original values in the datamodel  
+
   * Usage
 
   When used as a setter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.size('Origin');
+    canvas.size('Origin'); // Set canvas size
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.size('Origin');
-    canvas.size();
+    const size = canvas.size(); // Get canvas size
   ```
 
   When passed an object,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.size({
-     step: true
-    });
+    canvas.size({ field: "Cylinders" }); // Set canvas size by passing an object with field
   ```
+ 
+> Size field is only supported in point, line, bar and arc layer.
 
 #
   
@@ -422,6 +547,13 @@ To create an instance of canvas,
    shape(shapeField)
   ```
 
+  > 
+     - shapeField  
+        required: true  
+        type: string  
+        description: Name of the shape field  
+
+
   When used as a getter,
   ```javascript
    shape()
@@ -431,17 +563,12 @@ To create an instance of canvas,
 
   When used as a setter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.shape('Origin');
+    canvas.shape('Origin'); // Set the canvas shape
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.shape('Origin');
-    canvas.shape();
+    const shape = canvas.shape(); // Get the canvas shape
   ```
 
 #
@@ -456,6 +583,12 @@ To create an instance of canvas,
    detail(fieldArr)
   ```
 
+  > 
+     - fieldArr  
+        required: true  
+        type: Array<string>  
+        description: Array of field names  
+
   When used as a getter,
   ```javascript
    detail()
@@ -465,16 +598,12 @@ To create an instance of canvas,
 
   When used as a setter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.detail(['Acceleration']);
+   canvas.detail(['Acceleration']); // Set detail
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.detail();
+   const detail = canvas.detail(); // Get array of detail fields present in the canvas
   ```
 
 #
@@ -489,6 +618,43 @@ To create an instance of canvas,
    layers(layerDefinitions)
   ```
 
+  > 
+     - layerDefinitions  
+        required: true  
+        type: Array<layerDefinition>  
+        description: An array of layer definitions  
+
+  > 
+     - layerDefinition  
+        required: true  
+        type: Object { mark: mark, encoding: encoding, className: className, transform: transform }  
+        description: Configurations for each layer definition  
+
+  >
+     - mark:  
+        required: true  
+        type: string  
+        description: Mark type of layer  
+     - encoding:  
+        required: false  
+        type: Object  
+        description: Encoding configuration of layer  
+     - className:  
+        required: false  
+        type: string  
+        description: Custom class name which will be applied to the dom element of layer  
+     - transform:  
+        required: false  
+        type: Object  
+        default: Object { type: type }
+        description: Transform configuration of layer. Depending on the transform type, a grouped or stacked chart is created  
+
+  > 
+     - type  
+        required: false  
+        type: string  
+        description: Type of transform  
+
   When used as a getter,
   ```javascript
    layers()
@@ -498,9 +664,8 @@ To create an instance of canvas,
 
   When used as a setter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.layers([{
+   // Set layers
+   canvas.layers([{
      mark: 'bar',
      encoding: {
        y: 'Acceleration'
@@ -510,20 +675,18 @@ To create an instance of canvas,
      encoding: {
        y: 'Horsepower'
       }
-     }]);
+   }]);
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.layers();
+    const layers = canvas.layers(); // Get an array of layer definitions
   ```
 
 #
   
   ### mount
-  Gets or sets the mount point where the canvas will be rendered. Mount point can be a dom node or a css selector like #chart-container or .chart-container.
+  Gets or sets the mount point where the canvas will be rendered. Mount point can be a dom node or a css selector like `#chart-container` or `.chart-container`.
 
   * Syntax
 
@@ -531,6 +694,12 @@ To create an instance of canvas,
   ```javascript
    mount(domElement)
   ```
+
+   > 
+     - domElement  
+        required: true  
+        type: HTMLElement | CSSSelector  
+        description: Raw dom node or an id or class of the dom node  
 
   When used as a getter,
   ```javascript
@@ -541,16 +710,14 @@ To create an instance of canvas,
 
   When used as a setter,
   ```javascript
-    canvas.mount('#chart');
-    // or
-    canvas.mount(domNode);
+   canvas.mount('#chart');
+   // or
+   canvas.mount(domNode);
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.mount();
+   const node = canvas.mount(); // Return dom node or css selector
   ```
 
 #
@@ -564,6 +731,8 @@ To create an instance of canvas,
   ```javascript
    config(config)
   ```
+
+  > For details of config, see [Configuration](#configuration)
 
   When used as a getter,
   ```javascript
@@ -1107,27 +1276,5 @@ Firebolt is responsible for dispatching behavioural actions when physical action
      },
      sideEffects: ['tooltip']
    });
-  ```
-</details>
-
-<details>
-  <summary><b>Sorting Direct Manipulation</b></summary><br>
-  
-  ### canvas
-  Returns an instance which can be used to create a visualization. All canvases created from the same environment will get all the configurations passed in that environment.
-
-  * Syntax
-
-  ```javascript
-   canvas()
-  ```
-
-  * Usage
-
-  ```javascript
-   (async () => {
-     const env = await muze(); // Creates an environment
-     const canvas = env.canvas(); // Returns an instance of canvas
-   })();
   ```
 </details>
