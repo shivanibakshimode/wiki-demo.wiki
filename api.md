@@ -732,7 +732,7 @@ To create an instance of canvas,
    config(config)
   ```
 
-  > For details of config, see [Configuration](#configuration)
+  > For detailed list of attributes of all configurations, see [Configuration](/shivanibakshimode/wiki-demo/wiki/api)
 
   When used as a getter,
   ```javascript
@@ -743,7 +743,8 @@ To create an instance of canvas,
 
   When used as a setter,
   ```javascript
-    canvas.config({
+   // Set config
+   canvas.config({
       scrollBar: {
        vertical: {
         initialScrollPercent: 50,
@@ -752,14 +753,12 @@ To create an instance of canvas,
         initialScrollPercent: 50,
        },
       },
-    });
+   });
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.config();
+   const config = canvas.config(); // Get config
   ```
 
 #
@@ -774,6 +773,22 @@ To create an instance of canvas,
    title(titleString, options)
   ```
 
+  >
+     - titleString:  
+        required: true  
+        type: string  
+        description: Title of the chart  
+     - options:  
+        required: false  
+        type: Object  
+        default: { 
+         position: 'top',
+         align: 'left',
+         padding: 4,
+         className: 'muze-title-container'
+        }
+        description: Configuration of title  
+
   When used as a getter,
   ```javascript
    title()
@@ -783,16 +798,14 @@ To create an instance of canvas,
 
   When used as a setter,
   ```javascript
-    canvas.title('Chart title');
-    // or use html
-    canvas.title(html`<span style=color:blue;>Chart</span>Title<span>`);
+   canvas.title('Chart title');
+   // or use html
+   canvas.title(html`<span style=color:blue;>Chart</span>Title<span>`);
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.title();
+   const title = canvas.title(); // Get title of the chart
   ```
 
 #
@@ -807,6 +820,23 @@ To create an instance of canvas,
    subtitle(subtitleString, options)
   ```
 
+  >
+     - subtitleString:  
+        required: true  
+        type: string  
+        description: Subtitle of the chart  
+     - options:  
+        required: false  
+        type: Object  
+        default: { 
+         position: 'top',
+         align: 'left',
+         padding: 16,
+         maxLines: 2,
+         className: 'muze-subtitle-container'
+        }
+        description: Configuration of subtitle  
+
   When used as a getter,
   ```javascript
    subtitle()
@@ -816,16 +846,14 @@ To create an instance of canvas,
 
   When used as a setter,
   ```javascript
-    canvas.subtitle('Chart subtitle');
-    // or use html
-    canvas.subtitle(html`<span style=color:blue;>Chart</span>SubTitle<span>`);
+   canvas.subtitle('Chart subtitle');
+   // or use html
+   canvas.subtitle(html`<span style=color:blue;>Chart</span>SubTitle<span>`);
   ```
 
   When used as a getter,
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.subtitle();
+   const subtitle = canvas.subtitle(); // Get subtitle of the chart
   ```
 
 #
@@ -839,12 +867,12 @@ To create an instance of canvas,
    firebolt()
   ```
 
+  > For details of firebolt apis, see [Firebolt](/shivanibakshimode/wiki-demo/wiki/api)
+
   * Usage
 
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.firebolt();
+   const firebolt = canvas.firebolt(); // Get firebolt instance
   ```
 
 #
@@ -858,13 +886,19 @@ To create an instance of canvas,
    transform(transformObj)
   ```
 
+  > 
+     - transformObj  
+        required: true  
+        type: Object  
+        description: Data transform configuration  
+
   * Usage
 
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
     canvas.transform({
-    // Create a named data source which can be used by layers.
+    // Create a named data source which can be used by layers
+    // 'ds' passed in transform function is a DataStore instance created by Muze internally
+    // It is a wrapper over DataModel with some additional utility functions
      weightChangeModel: (ds) => ds.groupBy([])
     })
     .layers([{
@@ -891,8 +925,6 @@ To create an instance of canvas,
   * Usage
 
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
     canvas.dispose();
   ```
 </details>
@@ -905,6 +937,21 @@ Layers can be configured using the following api,
  canvas.layers(layersArray)
 ```
 
+>
+     - layersArray:  
+        required: true  
+        type: Array<layerType>  
+
+List of configurations of all types of layers present in Muze,
+
+1.  BarLayer (mark type: bar)
+2.  PointLayer (mark type: point)
+3.  LineLayer (mark type: line)
+4.  AreaLayer (mark type: area)
+5.  TextLayer (mark type: text)
+6.  TickLayer (mark type: tick)
+7.  ArcLayer (mark type: arc)
+     
  ### layerFactory
  Creates layer instances and registers composite layer definitions. Layer instances are created internally by canvas using layerFactory.
  
@@ -923,6 +970,16 @@ Layers can be configured using the following api,
   ```javascript
    composeLayers(layerName, definition)
   ```
+
+  >
+     - layerName:  
+        required: true  
+        type: string  
+        description: Name of the composite layer  
+     - definition:  
+        required: true  
+        type: Array<Object>  
+        description: Definitions of the layers  
 
   * Usage
 
@@ -980,12 +1037,16 @@ To access operators,
    html`templateString`
   ```
 
+  > 
+     - templateString  
+        required: true  
+        type: Array<string>  
+        description: Template strings  
+
   * Usage
 
   ```javascript
-    const env = await muze();
-    const canvas = env.canvas();
-    canvas.title(html`<span style=font-size:20px;>TITLE</span>`);
+    canvas.title(html`<span style=font-size:20px;>TITLE</span>`); // Set sanitized html string as title
   ```
 
 #  
@@ -999,13 +1060,17 @@ To access operators,
    share(...measures)
   ```
 
+  > 
+     - measures  
+        required: true  
+        type: string  
+        description: Measure names  
+
   * Usage
 
   ```javascript
-   const env = muze();
-   const canvas = env.canvas();
    const { share } = muze.Operators;
-   const sharedField = share('maxTemp', 'minTemp');
+   const sharedField = share('maxTemp', 'minTemp'); // Return a variable instance from maxTemp and minTemp variables
    canvas.rows([sharedField])
     .columns(['date'])
     .mount('#chart');
@@ -1056,12 +1121,17 @@ To get access to ActionModel,
    for(...canvases)
   ```
 
+  > 
+     - canvases  
+        required: true  
+        type: Canvas  
+        description: Instance of canvas on which actions will be performed  
+
   * Usage
 
   ```javascript
    const ActionModel = muze.ActionModel;
-   // for method attaches the canvases in action model where registration of actions
-   // and side effects will be done.
+   // for method attaches the canvases in action model where registration of actions and side effects is done
    ActionModel.for(canvases)
      .registerSideEffects(...sideEffects); 
   ```
@@ -1094,6 +1164,38 @@ To get access to ActionModel,
   ```javascript
    registerPhysicalActions(physicalAction)
   ```
+
+  > 
+     - physicalAction  
+        required: true  
+        type: Object { <ACTION_NAME>: PhysicalActionType}  
+        description: Names of physical actions and their definitions  
+
+  > 
+     - <ACTION_NAME>   
+        type: PhysicalActionType  
+        description: Function which attaches some event listeners on the target dom element  
+
+  > 
+     - PhysicalActionType  
+        type: Function (firebolt)  
+        returns: PhysicalActionFn  
+
+  > Returns a function which attaches event listeners on dom elements and triggers a physical action with a payload and name of the physical action  
+
+  > 
+     - firebolt  
+        type: UnitFirebolt  
+        description: Instance of firebolt of visual unit  
+
+  > 
+     - PhysicalActionFn  
+        type: Function (targetElement)  
+
+  > 
+     - targetElement  
+        type: D3Selection  
+        description: d3 selection of visual unit root container  
 
   * Usage
 
@@ -1132,6 +1234,12 @@ To get access to ActionModel,
    registerPhysicalBehaviouralMap(map)
   ```
 
+  > 
+     - map  
+        required: true
+        type: Object  
+        description: An object having keys as name of the physical action and value as an object which specifies the name of the behaviours  
+
   * Usage
 
   ```javascript
@@ -1154,6 +1262,15 @@ To get access to ActionModel,
   ```javascript
    registerBehaviouralActions(...actions)
   ```
+
+  > 
+     - actions  
+        required: true
+        type: GenericBehaviour  
+        description: Behaviour class definition  
+
+  > GenericBehaviour
+>   This is an abstract class which takes payload and creates the entry and exit set. Any new behaviour class should inherit this class or VolatileBehaviour or PersistentBehaviour class. 
 
   * Usage
 
