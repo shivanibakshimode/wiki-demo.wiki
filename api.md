@@ -1368,6 +1368,26 @@ Firebolt is responsible for dispatching behavioural actions when physical action
    dispatchBehaviour(behaviour, payload)
   ```
 
+  >
+     - behaviour:
+        required: true
+        type: string
+        description: Name of the behavioural action  
+     - payload:
+        required: true
+        type: Object { criteria: criteria, sideEffects: sideEffects }
+        description: Contains information about the identifiers which will be propagated and what side effects will be shown in canvas
+
+  >
+     - criteria:
+        required: true
+        type: Object | Array
+        description: Contains values of dimensions and range of measures    
+     - sideEffects:
+        required: false
+        type: Array
+        description: Side effects that will be shown in canvas  
+
   * Usage
 
   ```javascript
@@ -1375,7 +1395,7 @@ Firebolt is responsible for dispatching behavioural actions when physical action
    const firebolt = canvas.firebolt();
    // Dispatch a select behaviour
    firebolt.dispatchBehaviour('brush', {
-     // Selects all the rows with Acceleration having range between 12 and 14.
+     // Selects all the rows with Acceleration having range between 12 and 14
      criteria: {
        range: {
          Acceleration: [12, 14]
@@ -1384,7 +1404,7 @@ Firebolt is responsible for dispatching behavioural actions when physical action
    });
 
    // Or it can also be passed an array of side effects in the payload
-   // Dispatch a select behaviour with only tooltip as side effect.
+   // Dispatch a select behaviour with only tooltip as side effect
    firebolt.dispatchBehaviour('select', {
      criteria: {
        dimensions: {
@@ -1394,4 +1414,6 @@ Firebolt is responsible for dispatching behavioural actions when physical action
      sideEffects: ['tooltip']
    });
   ```
+
+  > dispatchBehaviour returns an instance of firebolt
 </details>
