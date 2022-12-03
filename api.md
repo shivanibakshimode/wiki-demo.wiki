@@ -867,7 +867,7 @@ To create an instance of canvas,
    firebolt()
   ```
 
-  > For details of firebolt apis, see [Firebolt](/shivanibakshimode/wiki-demo/wiki/api)
+  > For more details on firebolt, see [Firebolt](/shivanibakshimode/wiki-demo/wiki/api)
 
   * Usage
 
