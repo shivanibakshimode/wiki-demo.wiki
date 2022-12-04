@@ -1079,24 +1079,94 @@ To access operators,
 
 <details>
   <summary><b>Configuration</b></summary><br>
-  
-  ### canvas
-  Returns an instance which can be used to create a visualization. All canvases created from the same environment will get all the configurations passed in that environment.
 
-  * Syntax
+ <blockquote>
+  <details>
+    <summary><b><i>Headers</i></b></summary>
 
-  ```javascript
-   canvas()
-  ```
+  ### rows
+
+  > 
+     - headers   
+        type: Object { show: show, position: position, fields: fields }  
+        description: Configuration of the row header. Here row header means the name of the row fields  
+
+  > 
+     - show   
+        type: string  
+        description: Shows or hides the label  
+     - position   
+        type: string  
+        description: Whether to show the header on top or bottom. Supported values: 'top', 'bottom'  
+     - fields   
+        type: Object  
+        description: Field level row header configuration. All parameters which are supported in root row headers config 
+                     are supported in field level config 
 
   * Usage
 
   ```javascript
-   (async () => {
-     const env = await muze(); // Creates an environment
-     const canvas = env.canvas(); // Returns an instance of canvas
-   })();
+   canvas.config({
+     rows: {
+       headers: {
+          show: true,
+          position: "bottom",
+       },
+     },
+   });
   ```
+ 
+  #
+
+  ### columns
+
+  > 
+     - headers   
+        type: Object { show: show, position: position, fields: fields, formatter: formatter, align: align }  
+        description: Configuration of the column header. Here column header means the name of the column fields  
+
+  > 
+     - show   
+        type: string  
+        description: Shows or hides the label  
+     - position   
+        type: string  
+        description: Whether to show the header on top or bottom. Supported values: 'top', 'bottom'  
+     - fields   
+        type: Object  
+        description: Field level column header configuration. All parameters which are supported in root column headers config 
+                     are supported in field level config  
+     - formatter   
+        type: Function (fields)  
+        description: Formats the column header  
+     - align   
+        type: string  
+        description: Aligns the column header. Supported values are left, right, center 
+
+  > 
+     - fields   
+        type: Array<string>  
+        description: Array of field names   
+
+  * Usage
+
+  ```javascript
+   canvas.config({
+     columns: {
+       headers: {
+         show: false,
+       },
+     },
+   });
+  ```
+     
+  </details>
+
+  <details>
+    <summary><b><i>Totals</i></b></summary>
+  </details>
+
+ </blockquote>  
 </details>
 
 <details>
