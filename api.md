@@ -942,16 +942,752 @@ Layers can be configured using the following api,
         required: true  
         type: Array<layerType>  
 
+>
+     - layerType:  
+        type: Object  
+
 List of configurations of all types of layers present in Muze,
 
 1.  BarLayer (mark type: bar)
+
+>
+     - innerPadding:  
+        required: false  
+        type: number  
+        default: 0.1  
+        description: Padding between two bars when grouped bar is plotted. In case of stacked and normal bar charts, 
+                     padding between bars is calculated from the axis padding property
+     - transition:    
+        type: Object { transitionConfig } 
+     - transform:   
+        type: Object { type: type } 
+        description: Transform configuration  
+        - type:  
+           required: false  
+           type: string  
+           default: identity // Supported values are identity, group and stack  
+           description: Transform type of the plot. Changing this type will convert a bar chart to stacked or grouped  
+     - interaction:  
+        type: Object { interactionConfig }  
+        description: Used to configure side effects and map behavioural actions with side effects  
+     - encoding:  
+        type: Object  
+        description: Bar layer encoding  
+        - x:  
+           required: true  
+           type: string | Object  
+           description: Information of field using which the x-coordinate of the bar will be calculated. Here, the name of field 
+                        can be passed or an object containing the name of field and other properties  
+           - field:  
+              required: true  
+              type: string  
+              description: Name of x field  
+           - value:  
+              required: false  
+              type: number | Function (encodingValue)  
+              description: Returns the x-coordinate in pixels of the bar  
+        - y:  
+           required: true  
+           type: string | Object  
+           description: Information of field using which the y-coordinate of the bar will be calculated. Here, the name of field 
+                        can be passed or an object containing the name of field and other properties  
+        - x0:  
+           required: true  
+           type: string | Object  
+           description: If x0 field is present, then the width of the bar will be calculated from the difference between x and x0 coordinates. 
+                        Also, the domain of the x-axis will be union of both x and x0 fields   
+           - field:  
+              required: true  
+              type: string  
+              description: Name of x0 field  
+           - value:  
+              required: false  
+              type: number | Function (encodingValue)  
+              description: Returns the x0 value of the bar in pixels  
+        - y0:  
+           required: true  
+           type: string | Object  
+           description: If y0 field is present, then the height of the bar will be calculated from the difference between y and y0 
+                        coordinates. Also, the domain of the y-axis will be union of both y and y0 fields   
+           - field:  
+              required: true  
+              type: string  
+              description: Name of y0 field  
+           - value:  
+              required: false  
+              type: number | Function (encodingValue)  
+              description: Returns the y0 value of the bar in pixels  
+        - color:  
+           required: false  
+           type: Object  
+           description: Color configuration   
+           - field:    
+              type: string  
+              description: Sets the color encoding field of the bars  
+           - value:  
+              required: false  
+              type: string | Function (encodingValue)  
+              description: Returns the color value of the plot element  
+        - size:  
+           required: false  
+           type: Object  
+           description: Size configuration   
+           - field:    
+              type: string  
+              description: Sets the size encoding field of the bars  
+           - value:  
+              required: false  
+              type: string | Function (encodingValue)  
+              description: Returns the size value of the plot element  
+        - detail:  
+           required: false  
+           type: Array<string>  
+           description: Array of detail fields   
+        - text:  
+           required: false  
+           type: Object { textEncoding }  
+           description: Text encoding configuration   
+
 2.  PointLayer (mark type: point)
+
+>
+     - transition:    
+        type: Object { transitionConfig } 
+     - transform:   
+        type: Object { type: type } 
+        description: Transform configuration  
+        - type:  
+           required: false  
+           type: string  
+           default: identity // Supported values are identity, group and stack  
+           description: Transform type of the plot. Changing this type will convert a point chart to stacked or grouped  
+     - encoding:  
+        type: Object  
+        description: Point layer encoding  
+        - x:  
+           required: true  
+           type: string | Object  
+           description: Information of field using which the x-coordinate of the point will be calculated. Here, the name of field 
+                        can be passed or an object containing the name of field and other properties  
+           - field:  
+              required: true  
+              type: string  
+              description: Name of x field  
+           - value:  
+              required: false  
+              type: number | Function (encodingValue)  
+              description: Returns the x-coordinate in pixels of the point  
+        - y:  
+           required: true  
+           type: string | Object  
+           description: Information of field using which the y-coordinate of the point will be calculated. Here, the name of field 
+                        can be passed or an object containing the name of field and other properties  
+        - color:  
+           required: false  
+           type: Object  
+           description: Color configuration   
+           - field:    
+              type: string  
+              description: Sets the color encoding field of the points  
+           - value:  
+              required: false  
+              type: string | Function (encodingValue)  
+              description: Returns the color value of the plot element  
+        - size:  
+           required: false  
+           type: Object  
+           description: Size configuration   
+           - field:    
+              type: string  
+              description: Sets the size encoding field of the points  
+           - value:  
+              required: false  
+              type: string | Function (encodingValue)  
+              description: Returns the size value of the plot element  
+        - shape:  
+           required: false  
+           type: Object  
+           description: Shape configuration   
+           - field:    
+              type: string  
+              description: Sets the shape encoding field of the points  
+           - value:  
+              required: false  
+              type: string | Function (encodingValue)  
+              description: Returns the shape value of the points  
+        - detail:  
+           required: false  
+           type: Array<string>  
+           description: Array of detail fields   
+        - text:  
+           required: false  
+           type: Object { textEncoding }  
+           description: Text encoding configuration   
+
 3.  LineLayer (mark type: line)
+
+>
+     - transition:    
+        type: Object { transitionConfig } 
+     - transform:   
+        type: Object { type: type } 
+        description: Transform configuration  
+        - type:  
+           required: false  
+           type: string  
+           default: identity // Supported values are identity, group and stack  
+           description: Transform type of the plot. Changing this type will convert a line chart to stacked or grouped  
+     - encoding:  
+        type: Object  
+        description: Line layer encoding  
+        - x:  
+           required: true  
+           type: string | Object  
+           description: Information of field using which the x-coordinate of the line will be calculated. Here, the name of field 
+                        can be passed or an object containing the name of field and other properties  
+           - field:  
+              required: true  
+              type: string  
+              description: Name of x field  
+           - value:  
+              required: false  
+              type: number | Function (encodingValue)  
+              description: Returns the x-coordinate in pixels of the line  
+        - y:  
+           required: true  
+           type: string | Object  
+           description: Information of field using which the y-coordinate of the line will be calculated. Here, the name of field 
+                        can be passed or an object containing the name of field and other properties  
+        - color:  
+           required: false  
+           type: Object  
+           description: Color configuration   
+           - field:    
+              type: string  
+              description: Sets the color encoding field of the lines  
+           - value:  
+              required: false  
+              type: string | Function (encodingValue)  
+              description: Returns the color value of the plot element  
+        - size:  
+           required: false  
+           type: Object  
+           description: Size configuration   
+           - field:    
+              type: string  
+              description: Sets the size encoding field of the lines  
+           - value:  
+              required: false  
+              type: string | Function (encodingValue)  
+              description: Returns the size value of the plot element  
+        - detail:  
+           required: false  
+           type: Array<string>  
+           description: Array of detail fields   
+        - text:  
+           required: false  
+           type: Object { textEncoding }  
+           description: Text encoding configuration   
+        - connectNullData:  
+           required: false  
+           type: boolean  
+           default: false  
+           description: If true, connects the null data lines in the line path else it creates a gap across the missing data lines   
+        - nullDataLineStyle:  
+           required: false  
+           type: Object   
+           default: {}  
+           description: If connectNullData is true, this is used as a block of css with css like key value pair  
+        - interpolate:  
+           required: false  
+           type: string   
+           default: linear // Supported values are: linear, catmullRom, step  
+           description: Changes the shape of the line path. Setting it to catmullRom will create a curved line path 
+                        and step will create a path consisting of alternating horizontal and vertical lines  
+
 4.  AreaLayer (mark type: area)
+
+>
+     - transition:    
+        type: Object { transitionConfig } 
+     - transform:   
+        type: Object { type: type } 
+        description: Transform configuration  
+        - type:  
+           required: false  
+           type: string  
+           default: identity // Supported values are identity, group and stack  
+           description: Transform type of the plot. Changing this type will convert an area chart to stacked or grouped  
+     - encoding:  
+        type: Object  
+        description: Area layer encoding  
+        - x:  
+           required: true  
+           type: string | Object  
+           description: Information of field using which the x-coordinate of the area will be calculated. Here, the name of field 
+                        can be passed or an object containing the name of field and other properties  
+           - field:  
+              required: true  
+              type: string  
+              description: Name of x field  
+           - value:  
+              required: false  
+              type: number | Function (encodingValue)  
+              description: Returns the x-coordinate in pixels of the area  
+        - y:  
+           required: true  
+           type: string | Object  
+           description: Information of field using which the y-coordinate of the area will be calculated. Here, the name of field 
+                        can be passed or an object containing the name of field and other properties  
+        - color:  
+           required: false  
+           type: Object  
+           description: Color configuration   
+           - field:    
+              type: string  
+              description: Sets the color encoding field of the areas  
+           - value:  
+              required: false  
+              type: string | Function (encodingValue)  
+              description: Returns the color value of the plot element  
+        - size:  
+           required: false  
+           type: Object  
+           description: Size configuration   
+           - field:    
+              type: string  
+              description: Sets the size encoding field of the areas  
+           - value:  
+              required: false  
+              type: string | Function (encodingValue)  
+              description: Returns the size value of the plot element  
+        - detail:  
+           required: false  
+           type: Array<string>  
+           description: Array of detail fields   
+        - text:  
+           required: false  
+           type: Object { textEncoding }  
+           description: Text encoding configuration   
+        - connectNullData:  
+           required: false  
+           type: boolean  
+           default: false  
+           description: If true, connects the null data areas in the area path else it creates a gap across the missing areas   
+        - interpolate:  
+           required: false  
+           type: string   
+           default: linear // Supported values are: linear, catmullRom, step  
+           description: Changes the shape of the area path. Setting it to catmullRom will create a curved area path 
+                        and step will create a path consisting of alternating horizontal and vertical lines  
+
 5.  TextLayer (mark type: text)
+
+>
+     - transition:    
+        type: Object { transitionConfig } 
+     - transform:   
+        type: Object { type: type } 
+        description: Transform configuration  
+        - type:  
+           required: false  
+           type: string  
+           default: identity // Supported values are identity, group and stack  
+           description: Transform type of the plot. Changing this type will convert a text chart to stacked or grouped  
+     - encoding:  
+        type: Object  
+        description: Text layer encoding  
+        - x:  
+           required: true  
+           type: string | Object  
+           description: Information of field using which the x-coordinate of the text will be calculated. Here, the name of field 
+                        can be passed or an object containing the name of field and other properties  
+           - field:  
+              required: true  
+              type: string  
+              description: Name of x field  
+           - value:  
+              required: false  
+              type: number | Function (encodingValue)  
+              description: Returns the x-coordinate in pixels of the text  
+        - y:  
+           required: true  
+           type: string | Object  
+           description: Information of field using which the y-coordinate of the text will be calculated. Here, the name of field 
+                        can be passed or an object containing the name of field and other properties  
+        - color:  
+           required: false  
+           type: Object  
+           description: Color configuration   
+           - field:    
+              type: string  
+              description: Sets the color encoding field of the texts  
+           - value:  
+              required: false  
+              type: string | Function (encodingValue)  
+              description: Returns the color value of the plot element  
+        - detail:  
+           required: false  
+           type: Array<string>  
+           description: Array of detail fields   
+        - text:  
+           required: false  
+           type: Object { textEncoding }  
+           description: Text encoding configuration   
+
+> When only discrete fields are present in rows and columns of canvas and canvas contains only a text layer, then muze renders a pivot table
+
 6.  TickLayer (mark type: tick)
+
+>
+     - transition:    
+        type: Object { transitionConfig } 
+     - transform:   
+        type: Object { type: type } 
+        description: Transform configuration  
+        - type:  
+           required: false  
+           type: string  
+           default: identity // Supported values are identity, group and stack  
+           description: Transform type of the plot. Changing this type will convert a tick chart to stacked or grouped  
+     - encoding:  
+        type: Object  
+        description: Tick layer encoding  
+        - x:  
+           required: true  
+           type: string | Object  
+           description: Information of field using which the x-coordinate of the tick will be calculated. Here, the name of field 
+                        can be passed or an object containing the name of field and other properties  
+           - field:  
+              required: true  
+              type: string  
+              description: Name of x field  
+           - value:  
+              required: false  
+              type: number | Function (encodingValue)  
+              description: Returns the x-coordinate in pixels of the tick  
+        - y:  
+           required: true  
+           type: string | Object  
+           description: Information of field using which the y-coordinate of the tick will be calculated. Here, the name of field 
+                        can be passed or an object containing the name of field and other properties  
+        - x0:  
+           required: true  
+           type: string | Object  
+           description: If x0 field is present, then a horizontal tick is drawn   
+           - field:  
+              required: true  
+              type: string  
+              description: Name of x0 field  
+           - value:  
+              required: false  
+              type: number | Function (encodingValue)  
+              description: Returns the x0 value of the tick in pixels  
+        - y0:  
+           required: true  
+           type: string | Object  
+           description: If y0 field is present, then a vertical tick is drawn   
+           - field:  
+              required: true  
+              type: string  
+              description: Name of y0 field  
+           - value:  
+              required: false  
+              type: number | Function (encodingValue)  
+              description: Returns the y0 value of the tick in pixels  
+        - color:  
+           required: false  
+           type: Object  
+           description: Color configuration   
+           - field:    
+              type: string  
+              description: Sets the color encoding field of the ticks  
+           - value:  
+              required: false  
+              type: string | Function (encodingValue)  
+              description: Returns the color value of the plot element  
+
 7.  ArcLayer (mark type: arc)
-     
+
+>
+     - transition:    
+        type: Object { transitionConfig }  
+     - interaction:  
+        type: Object { interactionConfig }  
+     - encoding:  
+        required: true  
+        type: Object  
+        - x:  
+           required: true  
+           type: string | Object  
+           description: Derives the center x position of the arc  
+           - field:  
+              required: true  
+              type: string  
+              description: Name of x field  
+        - y:  
+           required: true  
+           type: string | Object  
+           description: Derives the center y position of the arc  
+           - field:  
+              required: true  
+              type: string  
+              description: Name of y field  
+        - angle:  
+           required: true  
+           type: string | Object  
+           description: Angle encoding information   
+           - field:   
+              required: true  
+              type: string  
+              description: Name of field. Data of the field will be used to calculate the angle of each arcs in radians. 
+                           If field is not provided, then angle is taken from encoding.angle.value  
+           - value:  
+              required: false  
+              type: encodingValue  
+              default: 360  
+              description: Returns the angle of each arcs in radians  
+        - radius:  
+           required: true  
+           type: number | Object  
+           description: Radius encoding information   
+           - field:   
+              required: true  
+              type: string  
+              description: Name of the field  
+           - value:  
+              required: false  
+              type: encodingValue  
+              description: Returns the radius value in pixels  
+        - color:  
+           required: false  
+           type: Object  
+           description: Color configuration   
+           - field:    
+              required: false  
+              type: string  
+              description: Sets the color encoding field of the arcs  
+           - value:  
+              required: false  
+              type: string | Function (encodingValue)  
+              description: Returns the color value of each arc element  
+        - detail:  
+           required: false  
+           type: Array<string>  
+           description: Array of detail fields   
+        - text:  
+           required: false  
+           type: Object { textEncoding }  
+           description: Text encoding configuration   
+
+Common configurations for all layer types,
+
+- **transitionConfig**
+
+>
+     - effect:    
+        required: false  
+        type: string  
+        default: cubic  
+        description: Easing effect of transition. Supported easing effects are linear, cubic, bounce, elastic  
+     - duration:    
+        required: false  
+        type: number  
+        default: 1000  
+        description: Duration of transition  
+     - disabled:    
+        required: false  
+        type: boolean  
+        default: false  
+        description: When true, disables the layer transition  
+
+* **textEncoding**
+
+>
+     - field:  
+        type: string  
+        description: Sets the text encoding field of the texts  
+     - formatter:    
+        required: false  
+        type: Function  
+        default: 1000  
+        description: Returns the formatted value of the text  
+     - labelPlacement:   
+        type: Object  
+        description: Position of labels with respect to mark  
+        - anchor:  
+           type: Array<string>  
+           description: Ordered list of possible locations of the labels. For example, ['top-outside', 'center']
+                        will try to place the labels first at top-outside position then center else none.
+                        Supported values are: outside-top, outside-right, outside-bottom, outside-left, inside-top,
+                        inside-right, inside-bottom, inside-left
+
+* **interactionConfig**
+
+>
+     - highlight:  
+        type: Object  
+        - target:  
+           type: Object  
+           description: Configures interactions for target components when behavioural action highlight is triggered on the layer  
+           - layer:  
+              type: Object  
+              - highlight:  
+                - sideEffects:  
+                   type: Object   
+                   - plot-highlighter:  
+                      type: Object { plotHighlighterConfig }  
+                      description: Side Effect configuration  
+        - sideEffects:  
+           type: Object  
+           description: Applies side effects on layers  
+           - plot-highlighter:  
+              type: Object { plotHighlighterConfig }   
+              description: Side Effect configuration  
+     - select:  
+        type: Object  
+        - target:  
+           type: Object  
+           description: Configures interactions for target components when behavioural action select is triggered on the layer  
+           - layer:  
+              type: Object  
+              - highlight:  
+                - sideEffects:  
+                   type: Object   
+                   - plot-highlighter:  
+                      type: Object { plotHighlighterConfig }  
+                      description: Side Effect configuration  
+        - sideEffects:  
+           type: Object  
+           description: Applies side effects on layers  
+           - plot-highlighter:  
+              type: Object { plotHighlighterConfig }   
+              description: Side Effect configuration  
+     - brush:  
+        type: Object  
+        - target:  
+           type: Object  
+           description: Configures interactions for target components when behavioural action brush is triggered on the layer  
+           - layer:  
+              type: Object  
+              - highlight:  
+                - sideEffects:  
+                   type: Object   
+                   - plot-highlighter:  
+                      type: Object { plotHighlighterConfig }  
+                      description: Side Effect configuration  
+        - sideEffects:  
+           type: Object  
+           description: Applies side effects on layers  
+           - plot-highlighter:  
+              type: Object { plotHighlighterConfig }   
+              description: Side Effect configuration  
+
+* **plotHighlighterConfig**
+
+>
+     - enabled:  
+        type: boolean  
+        description: Enables or disables the side effect  
+     - rules:  
+        type: Array<Object>  
+        description: Array of rules  
+        - target:  
+           type: string  
+           description: Sets the target set where the styles will be applied. Supported values are entrySet and exitSet  
+        - style:  
+           type: Object  
+           description: Styles which will be applied on the dom elements  
+           - stroke:  
+              type: string  
+              description: Sets the stroke color of the element. Hex colors are supported  
+           - stroke-width:  
+              type: string  
+              description: Sets the stroke width of the element. For example, 1px or 2px  
+           - strokePosition:  
+              type: string  
+              description: Sets the stroke position of the element. Supported values are inside, center and outside.
+                           This is supported only in bar and point layer  
+           - fill:  
+              type: string  
+              description: Sets the fill color of the element. Hex colors are supported  
+           - opacity:  
+              type: number  
+              description: Changes the opacity of the element  
+
+* **encodingValue**  
+This is a function which takes value of encoding and returns a new value. For example, if you want to shift the x position of the text by 10 pixels.
+
+Syntax
+```javascript
+ value: (d, i, dataArr, layerInst)
+```
+
+>
+     - d:  
+        required: true  
+        type: dataObject  
+        description: Data object of the plot element  
+     - i: 
+        required: true   
+        type: number  
+        description: Index of the plot element  
+     - dataArr: 
+        required: true   
+        type: Array  
+        description: Array of all the data objects  
+     - layerInst: 
+        required: true   
+        type: BaseLayer  
+        description: Instance of the layer  
+
+* **dataObject**  
+It is an object which may have the following properties.
+
+>
+     - x:  
+        type: number  
+        description: x-coordinate of the plot element  
+     - y:  
+        type: number  
+        description: y-coordinate of the plot element  
+     - width:  
+        type: number  
+        description: width of the plot element. Present in bar layer only  
+     - height:  
+        type: number  
+        description: height of the plot element. Present in bar layer only  
+     - angle:  
+        type: number  
+        description: Angle value of the plot element in radians. Present in arc layer and other layers which supports 
+                     polar coordinates like tick and text  
+     - color:  
+        type: string  
+        description: Color string of the plot element  
+     - shape:  
+        type: string  
+        description: Shape of plot element. Present in point layer only  
+     - size:  
+        type: number  
+        description: Size value of plot element. Present in point layer only  
+
+Usage
+```javascript
+ canvas.layers([{
+   // Bar layer definition
+   mark: 'text',
+   encoding: {
+     x: {
+      value: (d, i, dataArr, layerInst) => {
+        return d.x + 10;
+      })
+     }
+   }
+ }]);
+```
+
+#    
+ 
  ### layerFactory
  Creates layer instances and registers composite layer definitions. Layer instances are created internally by canvas using layerFactory.
  
