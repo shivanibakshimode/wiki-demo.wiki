@@ -2415,7 +2415,46 @@ To access operators,
   <details>
     <summary><b><i>Interactions</i></b></summary>
   
+  > 
+     - interaction   
+        type: Object  
+        description: Configuration of interaction side-effects and behaviours  
+        - tooltip  
+           type: tooltipConfig  
+           description: Tooltip Configuration  
+
+ tooltipConfig  
+
+  > 
+     - mode   
+        required: false  
+        type: string  
+        default: consolidated // Supports consolidated, fragmented  
+        description: Whether data should be shown in a consolidated or fragmented form. 
+                     If mode is fragmented, then separate tooltips are shown for each plot element  
+     - fields  
+        required: false   
+        type: Array  
+        description: Array of fields which will be shown in tooltip  
+     - formatter   
+        required: false   
+        type: tooltipFormatter  
+        description: Returns a formatted content which will be shown in tooltip  
   
+ tooltipFormatter  
+
+ * Syntax
+ ```javascript
+  formatter: (dataStore, config, context)
+ ```
+
+  > 
+     - dataModel   
+        required: false  
+        type: string  
+        default: consolidated // Supports consolidated, fragmented  
+        description: Whether data should be shown in a consolidated or fragmented form. 
+                     If mode is fragmented, then separate tooltips are shown for each plot element  
   
   </details>
   
