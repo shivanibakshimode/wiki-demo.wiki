@@ -1672,6 +1672,7 @@ It is an object which may have the following properties.
         description: Size value of plot element. Present in point layer only  
 
 Usage
+
 ```javascript
  canvas.layers([{
    // Bar layer definition
@@ -2626,6 +2627,319 @@ To access operators,
 
   <details>
     <summary><b><i>Sorting Direct Manipulation</i></b></summary>
+
+  > 
+     - enableDirectSort  
+        type: boolean  
+        description: This enables or disables direct sort manipulation for all components  
+
+  **Sorting by row header values**
+
+  * Syntax
+
+  ```javascript
+   canvas.config({
+     rows: {
+       headers: {
+         interaction: {
+           directSortSelect: {
+             sideEffects: {
+               'toggle-sort-dropdown': {
+                  hook: (target, action) => void
+               }
+             }
+           }
+         }
+       }
+     }
+   });
+  ```
+
+  The hook function will be called when the user clicks on any of the options in the sorting context menu. It consists of the following parameters:
+   1. target  
+      ```javascript
+       type target = {
+          field: string, // Field name of the row header
+          value: string  // Field value. In case of row header field name and value will be same
+       }
+      ```
+   2. action  
+      It can contain one of the following three values: `sortAscending`, `sortDescending` and `clearSort`
+
+  * Usage
+
+  ```javascript
+   canvas
+   .columns([["Category", 'Sub-Category']])
+   .rows([["Ship Mode", 'Segment']])
+   .layers([{
+      "mark": "text",
+      encoding: {
+        text: "Sales",
+      }
+   }])
+   .config({
+     rows: {
+       headers: {
+         show: true,
+         interaction: {
+           directSortSelect: {
+             sideEffects: {
+               'toggle-sort-dropdown': {
+                  hook: (target, action) => {
+                    // Update the canvas with the new sorting configuration
+                    canvas.config({
+                      rows: {
+                        facets: {
+                          fields: {
+                            [target.value]: {
+                              ordering: action === "clearSort"
+                                 ? null
+                                 : {
+                                     type: "alphabetical",
+                                     direction: action === "sortAscending" ? "asc" : "desc",
+                                   },
+                            }
+                          }
+                        }
+                      }
+                    })
+                  }
+               }
+             }
+           }
+         }
+       }
+     }
+   });
+  ```
+
+  ![Sort by row header value](https://codaio.imgix.net/docs/yOMIfy8VBY/blobs/bl-hnOCXKEBac/4dc547b46f90c508dec5b4c673b3d0bd1e55aaaa19769b6b1a3156e501533af99230f0072b6cdf32e0d963aa6df3ab5b3479bc1ddbda8a716b721510bc60cec6b08efa12403890b965e141a5f8dcae2456f3f14bf2ab63b6ab9acbc1acac0a7fb1a5bfc6?auto=format%2Ccompress&fit=max)
+
+  **Sorting by the innermost pivot table values**
+
+  * Syntax
+
+  ```javascript
+   canvas.config({
+     axes: {
+       x/y: {
+         interaction: {
+           directSortSelect: {
+             sideEffects: {
+               'toggle-sort-dropdown': {
+                  hook: (target, action) => void
+               }
+             }
+           }
+         }
+       }
+     }
+   });
+  ```
+
+  The hook function consists of the following parameters:
+   1. target  
+      ```javascript
+       type target = {
+          field: string, // Field name of the value where user clicked
+          value: string  // Data value
+          facetPath: Array<Facet> // The full facet path of the data value
+       }
+
+       type Facet = {
+          field: string,
+          value: string
+       }
+      ```
+   2. action  
+      It can contain one of the following three values: `sortAscending`, `sortDescending` and `clearSort`
+
+  * Usage
+
+    * Sort by x-axis value
+
+      ```javascript
+       canvas
+       .columns([["Category", 'Sub-Category']])
+       .rows([["Ship Mode", 'Segment']])
+       .layers([{
+         "mark": "text",
+         encoding: {
+           text: "Sales",
+         }
+       }])
+       .config({
+          axes: {
+            x: {
+             interaction: {
+               directSortSelect: {
+                 sideEffects: {
+                   'toggle-sort-dropdown': {
+                      hook: (target, action) => {
+                        // Update the canvas with the new sorting configuration
+                        canvas.config({
+                          axes: {
+                            y: {
+                             fields: {
+                               Segment: {
+                                 ordering: action === "clearSort"
+                                    ? null
+                                    : {
+                                        type: 'nested',
+                                        direction: action === "sortAscending" ? "asc" : "desc",
+                                        nested: {
+                                          field: {
+                                            name: 'Sales'
+                                          },
+                                          filters: [
+                                            ...target.facetPath,
+                                            {
+                                              field: target.field,
+                                              value: target.value,
+                                             },
+                                          ],
+                                        },
+                                      },
+                               },
+                             }
+                            }
+                          }
+                        })
+                      }
+                   }
+                 }
+               }
+             }
+            }
+          }   
+       })
+      ```
+
+  ![Sort by x-axis value](https://codaio.imgix.net/docs/yOMIfy8VBY/blobs/bl-6nO4OjuG5z/1aaaa24e5769d1648e23dd00472ad04778065c70534b705d4ad0d805f0c0d4380bf572aa52c6f8cf141a41881e4b05532c92b11394a14b061ab322ec8d43fe75523ba4921fb9f156216b10eed9d4a39915a3931a109830eb426387357c986e993a9837d1?auto=format%2Ccompress&fit=max)
+
+   * Sort by y-axis value
+
+      ```javascript
+       canvas
+       .columns([["Category", 'Sub-Category']])
+       .rows([["Ship Mode", 'Segment']])
+       .layers([{
+         "mark": "text",
+         encoding: {
+           text: "Sales",
+         }
+       }])
+       .config({
+          axes: {
+            y: {
+             interaction: {
+               directSortSelect: {
+                 sideEffects: {
+                   'toggle-sort-dropdown': {
+                      hook: (target, action) => {
+                        // Update the canvas with the new sorting configuration
+                        canvas.config({
+                          axes: {
+                            x: {
+                             fields: {
+                              'Sub-Category': {
+                                 ordering: action === "clearSort"
+                                    ? null
+                                    : {
+                                        type: 'nested',
+                                        direction: action === "sortAscending" ? "asc" : "desc",
+                                        nested: {
+                                          field: {
+                                            name: 'Sales'
+                                          },
+                                          filters: [
+                                            ...target.facetPath,
+                                            {
+                                              field: target.field,
+                                              value: target.value,
+                                             },
+                                          ],
+                                        },
+                                      },
+                               },
+                             }
+                            }
+                          }
+                        })
+                      }
+                   }
+                 }
+               }
+             }
+            }
+          }   
+       })
+      ```
+
+  ![Sort by y-axis value](https://codaio.imgix.net/docs/yOMIfy8VBY/blobs/bl-1jVWQNKlUd/50f4131468323aebf3c69c3ef52fb2dc01919b8f6fe74d08e8fd2d500ef17ae3abcb436f833f394113adb330217a249571151506d7d0fcaeb1a7cf8ef5be1fa5d86b323f04e90877984e4bca1830cee6cf35e63191d94e01d8eee97d88a025752a025552?auto=format%2Ccompress&fit=max)
+
+   * Sort by column grand total
+
+      ```javascript
+       canvas
+       .columns([["Category", 'Sub-Category']])
+       .rows([["Ship Mode", 'Segment']])
+       .layers([{
+         "mark": "text",
+         encoding: {
+           text: "Sales",
+         }
+       }])
+       .config({
+          axes: {
+            y: {
+             interaction: {
+               directSortSelect: {
+                 sideEffects: {
+                   'toggle-sort-dropdown': {
+                      hook: (target, action) => {
+                        // Update the canvas with the new sorting configuration
+                        canvas.config({
+                          axes: {
+                            x: {
+                             fields: {
+                              'Sub-Category': {
+                                 ordering: action === "clearSort"
+                                    ? null
+                                    : {
+                                        type: 'nested',
+                                        direction: action === "sortAscending" ? "asc" : "desc",
+                                        nested: {
+                                          field: {
+                                            name: 'Sales'
+                                          },
+                                          filters: [
+                                            ...target.facetPath,
+                                            {
+                                              field: target.field,
+                                              value: target.value,
+                                             },
+                                          ],
+                                        },
+                                      },
+                               },
+                             }
+                            }
+                          }
+                        })
+                      }
+                   }
+                 }
+               }
+             }
+            }
+          }   
+       })
+      ```
+
+  ![Sort by column grand total](https://codaio.imgix.net/docs/yOMIfy8VBY/blobs/bl-zJnVZvhWTz/babd65b30f90cd782419f4f4d1b44d904847ab4a8b3e351fdcdb787f55fe51c42d3980d1c8e6aa7f2db64c00d5ef1becf1cee5fba43c000f0ecbe63fd14f661baefb4cad1d5f66c4e17f84cf61b0563b2bdf78204e6074fb4e0bb233615d2112e2e5af1c?auto=format%2Ccompress&fit=max)
+
   </details>
 
  </blockquote>  
