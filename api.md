@@ -2892,6 +2892,13 @@ To access operators,
          }
        }])
        .config({
+          columns: {
+            totals: {
+              grandTotals: {
+                enabled: true
+              }
+            }
+          },
           axes: {
             y: {
              interaction: {
@@ -2939,6 +2946,190 @@ To access operators,
       ```
 
   ![Sort by column grand total](https://codaio.imgix.net/docs/yOMIfy8VBY/blobs/bl-zJnVZvhWTz/babd65b30f90cd782419f4f4d1b44d904847ab4a8b3e351fdcdb787f55fe51c42d3980d1c8e6aa7f2db64c00d5ef1becf1cee5fba43c000f0ecbe63fd14f661baefb4cad1d5f66c4e17f84cf61b0563b2bdf78204e6074fb4e0bb233615d2112e2e5af1c?auto=format%2Ccompress&fit=max)
+
+   * Sort by row grand total
+ 
+      ```javascript
+       canvas
+       .columns([["Category", 'Sub-Category']])
+       .rows([["Ship Mode", 'Segment']])
+       .layers([{
+         "mark": "text",
+         encoding: {
+           text: "Sales",
+         }
+       }])
+       .config({
+          rows: {
+            totals: {
+              grandTotals: {
+                enabled: true
+              }
+            }
+          },
+          axes: {
+            x: {
+             interaction: {
+               directSortSelect: {
+                 sideEffects: {
+                   'toggle-sort-dropdown': {
+                      hook: (target, action) => {
+                        // Update the canvas with the new sorting configuration
+                        canvas.config({
+                          axes: {
+                            y: {
+                             fields: {
+                               Segment: {
+                                 ordering: action === "clearSort"
+                                    ? null
+                                    : {
+                                        type: 'nested',
+                                        direction: action === "sortAscending" ? "asc" : "desc",
+                                        nested: {
+                                          field: {
+                                            name: 'Sales'
+                                          },
+                                          filters: [
+                                            ...target.facetPath,
+                                            {
+                                              field: target.field,
+                                              value: target.value,
+                                             },
+                                          ],
+                                        },
+                                      },
+                               },
+                             }
+                            }
+                          }
+                        })
+                      }
+                   }
+                 }
+               }
+             }
+            }
+          }   
+       })
+      ```
+
+   ![Sort by row grand total](https://codaio.imgix.net/docs/yOMIfy8VBY/blobs/bl-AMeckgkcvu/20eb5e297eaeed21477770534bec73661028699c7b6db08cd3573ada5a80a869631ffaf901a905d88bb8bfd4d4819d6b1e1e19a0c01f8fa36e0938e93581fefd15dbb352fe475acdb735314086180ca8a6da9220dfb47cf286d82e7a61976a657e7425e6?auto=format%2Ccompress&fit=max)
+
+   > For column or row grand totals, the data value in the target array will be All string by default or the total string that is passed in the canvas config
+
+  </details>
+
+  <details>
+    <summary><b><i>Pagination</i></b></summary>
+
+  > 
+     - pagination  
+        type: Object  
+        description: Pagination configuration  
+        - enabled  
+           type: boolean  
+           default: true  
+           description: Enables or disables the pagination  
+        - pageSize  
+           type: number  
+           default: 100  
+           description: Allows the user to change the number of row facets that are shown in a single page  
+        - pageNumber  
+           type: number  
+           description: Allows the user to set the initial page number. When it is set, Muze will render the view of that page first  
+        - unionAxisDomainPerPage
+           type: boolean  
+           default: false  
+           description: When set to true, each page will have different axis domains  
+
+  * Usage
+
+  ```javascript
+   canvas.config({
+     pagination: {
+       pageSize: 200,
+     },
+   });
+  ```
+
+  Pagination APIs,
+  * goToPage()  
+    Navigates to the page number provided by the user.  
+    
+    * Syntax
+
+    ```javascript
+     canvas.goToPage(pageNumber)
+    ```
+
+    > 
+        - pageNumber  
+           type: number  
+
+    * Usage
+
+    ```javascript
+     canvas.goToPage(4) // Navigate to page number 4
+    ```
+
+  * getPaginationMetaInfo()  
+    Returns the meta information.  
+    
+    * Syntax
+
+    ```javascript
+     canvas.getPaginationMetaInfo()
+    ```
+  
+    * Usage
+
+    ```javascript
+     canvas.getPaginationMetaInfo() // Return meta info object consisting of page count, total facet count, etc
+    ```  
+    
+    > 
+        - pageCount  
+           type: number  
+           description: Total number of pages that can be shown for the chart  
+        - totalFacetCount  
+           type: number  
+           description: Total number of facets that needs to be rendered for the chart  
+        - facetCountForCurrentPage  
+           type: number  
+           description: Number of facets that are rendered in the current page  
+        - currentPageNumber  
+           type: number  
+           description: Current page number  
+        - rowsCountForCurrentPage  
+           type: number  
+           description: Number of data rows that are rendered in the current page  
+
+  * goToPreviousPage()  
+    Navigates to the previous page.     
+  
+    * Usage
+
+    ```javascript
+     canvas.goToPreviousPage() // Navigate to previous page
+    ``` 
+
+  * goToNextPage()  
+    Navigates to the next page.     
+  
+    * Usage
+
+    ```javascript
+     canvas.goToNextPage() // Navigate to next page
+    ``` 
+
+  * goToLastPage()  
+    Navigates to the last page.     
+  
+    * Usage
+
+    ```javascript
+     canvas.goToLastPage() // Navigate to last page
+    ``` 
 
   </details>
 
