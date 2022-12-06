@@ -2525,6 +2525,10 @@ To access operators,
                  type: string  
                  description: All configuration parameters from root axis config are supported here  
                  - ordering: axisOrderConfig  
+           - compact  
+              type: boolean  
+              description: Option to allow users to see more of a visualization without scrolling by squeezing 
+                           the dimensions of the axes in faceted and non-faceted scenarios  
 
  axisOrderConfig  
 
