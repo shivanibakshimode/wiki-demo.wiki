@@ -280,24 +280,22 @@ To create an instance of canvas,
      - fieldsArr  
         required: true  
         type: Array<fieldInf | string>  
-        description: Array of fields required to create the left and right part of the chart 
+        description: Array of fields required to create the left and right part of the chart  
 
   > 
-     - fieldInf
-        required: true
-        type: Object { field: field, as: as }
-        description: Contains the scale type and name of the field
-
-  >
-     - field:
-        required: true
-        type: string
-        description: Name of the field
-     - as:
-        required: false
-        type: string
-        description: Determines the scale type to be used for this field. Supported values are discrete and continuous
-
+     - fieldInf  
+        required: true  
+        type: Object { field: field, as: as } 
+        description: Contains the scale type and name of the field  
+        - field  
+           required: true  
+           type: string  
+           description: Name of the field  
+        - as  
+           required: false
+           type: string
+           description: Determines the scale type to be used for this field. Supported values are discrete and continuous  
+     
   When used as a getter,
   ```javascript
    rows()
@@ -338,23 +336,21 @@ To create an instance of canvas,
      - fieldsArr  
         required: true  
         type: Array<fieldInf | string>  
-        description: Array of fields required to create the top and bottom part of the chart 
+        description: Array of fields required to create the top and bottom part of the chart  
 
   > 
-     - fieldInf
-        required: true
-        type: Object { field: field, as: as }
-        description: Contains the scale type and name of the field
-
-  >
-     - field:
-        required: true
-        type: string
-        description: Name of the field
-     - as:
-        required: false
-        type: string
-        description: Determines the scale type to be used for this field. Supported values are discrete and continuous
+     - fieldInf  
+        required: true  
+        type: Object { field: field, as: as } 
+        description: Contains the scale type and name of the field  
+        - field  
+           required: true  
+           type: string  
+           description: Name of the field  
+        - as  
+           required: false  
+           type: string  
+           description: Determines the scale type to be used for this field. Supported values are discrete and continuous  
 
   When used as a getter,
   ```javascript
@@ -396,7 +392,7 @@ To create an instance of canvas,
      - colorField  
         required: true  
         type: string  
-        description: Name of the field used to derive the color of the data plots 
+        description: Name of the field used to derive the color of the data plots  
 
 
   When used as a getter,
@@ -414,34 +410,32 @@ To create an instance of canvas,
         required: true  
         type: Object { field: field, as: as, range: range, step: step, stops: stops, domain: domain }  
         description: Object containing the name of the color field and other configurations  
-
-  >
-     - field:  
-        required: true  
-        type: string  
-        description: Name of the color field  
-     - as:  
-        required: false  
-        type: string  
-        description: Determines the scale type. Can be discrete/continuous  
-     - range:  
-        required: false  
-        type: Array<string> | string  
-        description: An array of color strings or name of the color scheme present in Muze  
-     - step:  
-        required: false  
-        type: boolean  
-        default: false  
-        description: Creates a step legend  
-     - stops:  
-        required: false  
-        type: number  
-        default: 5  
-        description: Number of stops. This is only valid when step is true
-     - domain:  
-        required: false  
-        type: Array<number>  
-        description: If specified, it overrides the default color domain which is calculated from the original values in the datamodel
+        - field    
+           required: true  
+           type: string  
+           description: Name of the color field  
+        - as  
+           required: false  
+           type: string  
+           description: Determines the scale type. Can be discrete/continuous  
+        - range  
+           required: false  
+           type: Array<string> | string  
+           description: An array of color strings or name of the color scheme present in Muze  
+        - step  
+           required: false  
+           type: boolean  
+           default: false  
+           description: Creates a step legend  
+        - stops  
+           required: false  
+           type: number  
+           default: 5  
+           description: Number of stops. This is only valid when step is true  
+        - domain  
+           required: false  
+           type: Array<number>  
+           description: If specified, it overrides the default color domain which is calculated from the original values in the datamodel  
 
   * Usage
 
@@ -495,26 +489,24 @@ To create an instance of canvas,
   > 
      - sizeConfig  
         required: true  
-        type: Object { field: field, as: as, range: range, domain: domain }  
+        type: Object { field: field, as: as, range: range, domain: domain } 
         description: Size field configuration  
-
-  >
-     - field:  
-        required: true  
-        type: string  
-        description: Name of the size field  
-     - as:  
-        required: false  
-        type: string  
-        description: Determines the scale type. Can be discrete/continuous  
-     - range:  
-        required: false  
-        type: Array<number>  
-        description: An array of size values  
-     - domain:  
-        required: false  
-        type: Array<number>  
-        description: If specified, it overrides the default size domain which is calculated from the original values in the datamodel  
+        - field  
+           required: true  
+           type: string  
+           description: Name of the size field  
+        - as  
+           required: false  
+           type: string  
+           description: Determines the scale type. Can be discrete/continuous  
+        - range  
+           required: false  
+           type: Array<number>  
+           description: An array of size values  
+        - domain  
+           required: false  
+           type: Array<number>  
+           description: If specified, it overrides the default size domain which is calculated from the original values in the datamodel  
 
   * Usage
 
@@ -629,31 +621,29 @@ To create an instance of canvas,
         required: true  
         type: Object { mark: mark, encoding: encoding, className: className, transform: transform }  
         description: Configurations for each layer definition  
-
-  >
-     - mark:  
-        required: true  
-        type: string  
-        description: Mark type of layer  
-     - encoding:  
-        required: false  
-        type: Object  
-        description: Encoding configuration of layer  
-     - className:  
-        required: false  
-        type: string  
-        description: Custom class name which will be applied to the dom element of layer  
-     - transform:  
-        required: false  
-        type: Object  
-        default: Object { type: type }
-        description: Transform configuration of layer. Depending on the transform type, a grouped or stacked chart is created  
-
-  > 
-     - type  
-        required: false  
-        type: string  
-        description: Type of transform  
+        - mark  
+           required: true  
+           type: string  
+           description: Mark type of layer  
+        - encoding  
+           required: false  
+           type: Object  
+           description: Encoding configuration of layer  
+        - className  
+           required: false  
+           type: string  
+           description: Custom class name which will be applied to the dom element of layer  
+        - transform  
+           required: false  
+           type: Object { type: type } 
+           default: {
+             type: 'identity'
+           }  
+           description: Transform configuration of layer. Depending on the transform type, a grouped or stacked chart is created  
+           - type  
+              required: false  
+              type: string  
+              description: Type of transform  
 
   When used as a getter,
   ```javascript
@@ -1900,7 +1890,7 @@ To access operators,
 
   > 
      - totals   
-        type: Object { grandTotals: grandTotals, position: position, fields: fields }  
+        type: Object { grandTotals: grandTotals, data: data }  
         description: Totals Configuration  
         - grandTotals  
            required: false  
@@ -1941,7 +1931,7 @@ To access operators,
   > 
      - border   
         required: false  
-        type: Object  
+        type: Object { style: style, color: color, width: width, showRowBorders: showRowBorders, showColBorders: showColBorders, showValueBorders: showValueBorders } 
         description: Configures various aspects of chart border  
         - style  
            required: false  
@@ -1960,19 +1950,19 @@ To access operators,
            description: Specifies border width  
         - showRowBorders  
            required: false  
-           type: Object  
+           type: Object { borderParamValues } 
            default: default of borderParamValues  
            description: Specifies border row-matrix borders  
            - borderParamValues  
         - showColBorders  
            required: false  
-           type: Object  
+           type: Object { borderParamValues } 
            default: default of borderParamValues  
            description: Specifies border column-matrix borders  
            - borderParamValues  
          - showValueBorders  
            required: false  
-           type: Object  
+           type: Object { borderParamValues } 
            default: default of borderParamValues  
            description: Specifies border value-matrix borders  
            - borderParamValues  
@@ -2022,7 +2012,7 @@ To access operators,
   > 
      - legend   
         required: false  
-        type: Object  
+        type: Object { position: position, color: color, shape: shape, size: size } 
         description: Configures various aspects of legend  
         - position  
            required: false  
@@ -2048,7 +2038,7 @@ To access operators,
         description: Interaction configuration of legend  
         - title  
            required: false  
-           type: Object  
+           type: Object { text: text } 
            default: {}  
            description: Configuration for legend title  
            - text
@@ -2176,21 +2166,21 @@ To access operators,
 
   > 
      - <SOURCE_BEHAVIOUR_NAME>   
-        type: Object  
+        type: Object { target: target, sideEffects: sideEffects } 
         - target  
-           type: Object  
+           type: Object { layer: layer } 
            description: Configures interactions for target components when behavioural action <SOURCE_BEHAVIOUR_NAME>
                         is triggered on the legend  
            - layer  
-              type: Object  
+              type: Object { <TARGET_BEHAVIOUR_NAME>: <TARGET_BEHAVIOUR_NAME> } 
               - <TARGET_BEHAVIOUR_NAME>  
                  - sideEffects  
-                    type: Object  
+                    type: Object { plot-highlighter: plot-highlighter } 
                     - plot-highlighter  
                        type: plotHighlighterConfig  
                        description: Side Effect configuration  
         - sideEffects  
-           type: Object  
+           type: Object { legend-highlighter: legend-highlighter } 
            description: Applies side effects on legend when <SOURCE_BEHAVIOUR_NAME> is triggered in legend  
            - legend-highlighter  
               type: legendHighlighterConfig  
@@ -3184,6 +3174,61 @@ To get access to ActionModel,
    enableCrossInteractivity(crossInteractionConfig?: object)
   ```
 
+  > 
+     - <SOURCE_CANVAS>  
+        type: Object  
+        description: Configures interactions on a list of target canvases when some action happens on <SOURCE_CANVAS>. Here <SOURCE_CANVAS> is 
+                     the alias of the canvas. It can be retrieved by calling canvas.alias() function  
+        - highlight  
+           type: Object  
+           - <TARGET_CANVAS>  
+               type: Object  
+               - highlight  
+                  type: Object  
+                  - sideEffects  
+                     type: Array<sideEffectConfig | string>  
+                     description: Array of side effect configuration or names of side effects  
+               - filter  
+                  type: Object  
+                  - sideEffects  
+                     type: Array<sideEffectConfig | string>  
+                     description: Array of side effect configuration or names of side effects. 
+                                  Supported side effects for this action is filter  
+        - select  
+           type: Object  
+           - target  
+               type: Object  
+               - <TARGET_CANVAS>  
+                  type: Object  
+                  - highlight  
+                     type: Object  
+                     - sideEffects  
+                        type: Array<sideEffectConfig | string>  
+                        description: Array of side effect configuration or names of side effects                   
+                  - filter  
+                     type: Object  
+                     - sideEffects  
+                        type: Array<sideEffectConfig | string>  
+                        description: Array of side effect configuration or names of side effects. 
+                                     Supported side effects for this action is filter  
+        - brush  
+           type: Object  
+           - target  
+               type: Object  
+               - <TARGET_CANVAS>  
+                  type: Object  
+                  - highlight  
+                     type: Object  
+                     - sideEffects  
+                        type: Array<sideEffectConfig | string>  
+                        description: Array of side effect configuration or names of side effects                   
+                  - filter  
+                     type: Object  
+                     - sideEffects  
+                        type: Array<sideEffectConfig | string>  
+                        description: Array of side effect configuration or names of side effects. 
+                                     Supported side effects for this action is filter  
+
   * Usage
 
   ```javascript
@@ -3205,13 +3250,11 @@ To get access to ActionModel,
   > 
      - physicalAction  
         required: true  
-        type: Object { <ACTION_NAME>: PhysicalActionType}  
+        type: Object   
         description: Names of physical actions and their definitions  
-
-  > 
-     - <ACTION_NAME>   
-        type: PhysicalActionType  
-        description: Function which attaches some event listeners on the target dom element  
+        - <ACTION_NAME>   
+           type: PhysicalActionType  
+           description: Function which attaches some event listeners on the target dom element  
 
   > 
      - PhysicalActionType  
@@ -3228,11 +3271,9 @@ To get access to ActionModel,
   > 
      - PhysicalActionFn  
         type: Function (targetElement)  
-
-  > 
-     - targetElement  
-        type: D3Selection  
-        description: d3 selection of visual unit root container  
+        - targetElement  
+           type: D3Selection  
+           description: d3 selection of visual unit root container      
 
   * Usage
 
@@ -3328,6 +3369,25 @@ To get access to ActionModel,
    });
   ```
 
+  > **setSelectionSet**:
+>   Adds or removes identifiers in the SelectionSet instance. This is called internally by the behaviour class.
+>   
+>   * Syntax
+>   
+>   ```javascript
+>    setSelectionSet(uids, selectionSet)
+>   ```
+>   
+>   > 
+>      - uids  
+>         required: true  
+>         type: Array  
+>         description: Array of row identifiers which are interacted with  
+>      - selectionSet  
+>         required: true  
+>         type: SelectionSet  
+>         description: Instance of selection set  
+
 #
   
   ### registerSideEffects
@@ -3339,11 +3399,21 @@ To get access to ActionModel,
    registerSideEffects(...sideEffects)
   ```
 
+  > 
+     - sideEffects  
+        required: true
+        type: GenericSideEffect  
+        description: Side effect class  
+
+  > GenericSideEffect
+>   This is the base class of all side effects. It contains all common methods like setting configuration, disabling, enabling side effect, etc. Every new side effect has to inherit this class or SpawnableSideEffect or SurrogateSideEffect class. All side effects are initialized by firebolt. The instance of firebolt is passed on initialization.
+
   * Usage
 
   ```javascript
    const canvas = env.canvas();
    muze.ActionModel.for(canvas).registerSideEffects(
+      // SurrogateSideEffect abstract class needs to be extended for modifying the styles of elements in the visualization
       class StrokeSideEffect extends SurrogateSideEffect {
          static formalName() {
             return "stroke-effect";
@@ -3368,6 +3438,48 @@ To get access to ActionModel,
    );
   ```
 
+  > **formalName**:
+>   Returns the unique name of the side effect which will be used in behaviour-effect map for mapping the side effect with a behavioural action.
+>   
+>   * Syntax
+>   
+>   ```javascript
+>    formalName()
+>   ```
+  
+  > **target**:
+>   Returns the target area of the side effect. Defaults to all.  Target area can be visual-unit or visual-group or all. If target area is visual-unit, then the side effect will be applied for each units. For example, if you want to add a layer, then the target must be visual-unit. If the target area is visual-group, then a common side effect will be created for all the units.
+>   
+>   * Syntax
+>   
+>   ```javascript
+>    target()
+>   ```
+
+  > **apply**:
+>   This method is responsible for changing the visualization or adding any new element like layers in the visualisation. This method must be implemented by any side effect classes which needs to show any effect in the visualization.
+>   
+>   * Syntax
+>   
+>   ```javascript
+>    apply(entryExitSet, payload, options)
+>   ```
+>
+>   > 
+>      - entryExitSet  
+>         required: true  
+>         type: EntryExitSet  
+>         description: Entry exit set attached with the behavioural action mapped with the side effect  
+>      - payload  
+>         required: true  
+>         type: Object  
+>         description: Payload object of the behaviour mapped with the side effect  
+>      - options  
+>         required: true  
+>         type: Object  
+>         default: undefined
+>         description: Options which are set in the behaviour-effect map  
+
 #
   
   ### dissociateBehaviour
@@ -3378,6 +3490,12 @@ To get access to ActionModel,
   ```javascript
    dissociateBehaviour(...maps)
   ```
+
+  > 
+     - maps  
+        required: true
+        type: Array  
+        description: An array of behaviour name and physical action name  
 
   * Usage
 
@@ -3414,16 +3532,14 @@ Firebolt is responsible for dispatching behavioural actions when physical action
         required: true
         type: Object { criteria: criteria, sideEffects: sideEffects }
         description: Contains information about the identifiers which will be propagated and what side effects will be shown in canvas
-
-  >
-     - criteria:
-        required: true
-        type: Object | Array
-        description: Contains values of dimensions and range of measures    
-     - sideEffects:
-        required: false
-        type: Array
-        description: Side effects that will be shown in canvas  
+        - criteria:
+           required: true
+           type: Object | Array
+           description: Contains values of dimensions and range of measures    
+        - sideEffects:
+           required: false
+           type: Array
+           description: Side effects that will be shown in canvas  
 
   * Usage
 
