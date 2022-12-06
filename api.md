@@ -1826,18 +1826,16 @@ To access operators,
      - headers   
         type: Object { show: show, position: position, fields: fields }  
         description: Configuration of the row header. Here row header means the name of the row fields  
-
-  > 
-     - show   
-        type: string  
-        description: Shows or hides the label  
-     - position   
-        type: string  
-        description: Whether to show the header on top or bottom. Supported values: 'top', 'bottom'  
-     - fields   
-        type: Object  
-        description: Field level row header configuration. All parameters which are supported in root row headers config 
-                     are supported in field level config 
+        - show   
+           type: string  
+           description: Shows or hides the label  
+        - position   
+           type: string  
+           description: Whether to show the header on top or bottom. Supported values: 'top', 'bottom'  
+        - fields   
+           type: Object  
+           description: Field level row header configuration. All parameters which are supported in root row headers config 
+                        are supported in field level config 
 
   * Usage
 
@@ -1860,29 +1858,25 @@ To access operators,
      - headers   
         type: Object { show: show, position: position, fields: fields, formatter: formatter, align: align }  
         description: Configuration of the column header. Here column header means the name of the column fields  
-
-  > 
-     - show   
-        type: string  
-        description: Shows or hides the label  
-     - position   
-        type: string  
-        description: Whether to show the header on top or bottom. Supported values: 'top', 'bottom'  
-     - fields   
-        type: Object  
-        description: Field level column header configuration. All parameters which are supported in root column headers config 
-                     are supported in field level config  
-     - formatter   
-        type: Function (fields)  
-        description: Formats the column header  
-     - align   
-        type: string  
-        description: Aligns the column header. Supported values are left, right, center 
-
-  > 
-     - fields   
-        type: Array<string>  
-        description: Array of field names   
+        - show   
+           type: string  
+           description: Shows or hides the label  
+        - position   
+           type: string  
+           description: Whether to show the header on top or bottom. Supported values: 'top', 'bottom'  
+        - fields   
+           type: Object  
+           description: Field level column header configuration. All parameters which are supported in root column headers config 
+                        are supported in field level config  
+        - formatter   
+           type: Function (fields)  
+           description: Formats the column header  
+           - fields   
+              type: Array<string>  
+              description: Array of field names   
+        - align   
+           type: string  
+           description: Aligns the column header. Supported values are left, right, center 
 
   * Usage
 
@@ -1900,6 +1894,699 @@ To access operators,
 
   <details>
     <summary><b><i>Totals</i></b></summary>
+
+  ### row or column totals
+
+  > 
+     - totals   
+        type: Object { grandTotals: grandTotals, position: position, fields: fields }  
+        description: Totals Configuration  
+        - grandTotals  
+           required: false  
+           type: Object { enabled: enabled, text: text }  
+           - enabled  
+              type: boolean  
+              description: Enables the row/column grand totals  
+           - text  
+              type: string  
+              description: Row grand total label  
+        - data   
+           required: false  
+           type: Object  
+           - dataModel  
+              type: dataModel  
+           - totalString  
+              type: string  
+
+  * Usage
+
+  ```javascript
+   canvas.config({
+     rows: {
+       totals: {
+          grandTotals: {
+            enabled: true,
+          },
+       },
+     },
+   });
+  ```
+
+  </details>
+
+  <details>
+    <summary><b><i>Border</i></b></summary>
+
+  > 
+     - border   
+        required: false  
+        type: Object  
+        description: Configures various aspects of chart border  
+        - style  
+           required: false  
+           type: string  
+           default: 'solid' ## other options { 'dashed', 'none' }  
+           description: Specifies border style  
+        - color  
+           required: false  
+           type: string  
+           default: '##5f5f5f'  
+           description: Specifies border color  
+        - width  
+           required: false  
+           type: number  
+           default: 1  
+           description: Specifies border width  
+        - showRowBorders  
+           required: false  
+           type: Object  
+           default: default of borderParamValues  
+           description: Specifies border row-matrix borders  
+           - borderParamValues  
+        - showColBorders  
+           required: false  
+           type: Object  
+           default: default of borderParamValues  
+           description: Specifies border column-matrix borders  
+           - borderParamValues  
+         - showValueBorders  
+           required: false  
+           type: Object  
+           default: default of borderParamValues  
+           description: Specifies border value-matrix borders  
+           - borderParamValues  
+
+ borderParamValues  
+
+  > 
+     - top   
+        required: false  
+        type: boolean  
+        default: true  
+        description: Specifies border top for subsequent matrix borders  
+     - bottom   
+        required: false  
+        type: boolean  
+        default: true  
+        description: Specifies border bottom for subsequent matrix borders  
+     - left   
+        required: false  
+        type: boolean  
+        default: true  
+        description: Specifies border left for subsequent matrix borders  
+     - right   
+        required: false  
+        type: boolean  
+        default: true  
+        description: Specifies border right for subsequent matrix borders  
+
+  * Usage
+
+  ```javascript
+   canvas.config({
+     border: {
+       showValueBorders: {
+          left: false,
+          bottom: false,
+       },
+     },
+   });
+  ```
+ 
+  </details>
+
+  <details>
+    <summary><b><i>Legend</i></b></summary>
+
+  > 
+     - legend   
+        required: false  
+        type: Object  
+        description: Configures various aspects of legend  
+        - position  
+           required: false  
+           type: string  
+           default: 'right' ## other options : { 'top', 'left', 'bottom' }  
+           description: Specifies the position where legend will be rendered  
+        - color/shape/size // Configuration can be specified for color or shape or size  
+           required: false  
+           type: individualLegendConfig  
+           default: default of individualLegendConfig  
+           description: Specific configuration which applies to a particular type of legend only  
+
+ individualLegendConfig  
+
+  > 
+     - show   
+        required: false  
+        type: boolean  
+        default: true  
+        description: Configures whether to show or hide the legend  
+     - interaction   
+        type: interactionConfig  
+        description: Interaction configuration of legend  
+        - title  
+           required: false  
+           type: Object  
+           default: {}  
+           description: Configuration for legend title  
+           - text
+              required: false  
+              type: string  
+              default: Field name used for this legend  
+              description: Title text for this legend  
+     - border   
+        required: false  
+        type: number  
+        default: 2  
+        description: The border width of the legend  
+     - borderColor   
+        required: false  
+        type: string  
+        default: "rgba(0,0,0,0)"  
+        description: The border color of the legend  
+     - padding   
+        required: false  
+        type: number  
+        default: 2  
+        description: The padding between every row of the legend  
+     - item   
+        - text  
+           - orientation  
+              required: false  
+              type: string  
+              default: "right"  
+              description: The position of the legend with respect to the chart  
+           - formatter  
+              required: false  
+              type: Function  
+              default: (val, index, dataModelInstance, context ) => val;  
+              description: A function which formats the value passed in argument and returns it  
+     - marker   
+        - text  
+           - formatter  
+              required: false  
+              type: Function  
+              default: (val, domain, dataModelInstance) => val;  
+              description: A function which formats the value of the marker text passed in argument and returns it. 
+                           This is only available for gradient legend  
+     - domainRangeMap   
+        required: false  
+        description: A list of key-value pairs specifying the domain value and its associated legend item's color   
+        - <DOMAIN_VALUE>  
+            required: false  
+            type: string | undefined  
+            default: undefined  
+            description: A hexadecimal color code which controls the color used to represent the legend item for <DOMAIN_VALUE>  
+     - position   
+        required: false  
+        type: top | right | bottom | left  
+        default: right  
+        description: Configures where the legend should be placed around the visualization   
+     - fields  
+        required: false  
+        description: Field specific configuration for the field items shown in the legend  
+        - <FIELD_NAME>  
+           required: false  
+           description: Configuration specific to the <FIELD_NAME> field's legend item  
+           - title  
+              required: false  
+              type: string | undefined  
+              default: undefined  
+              description: The title used to display the <FIELD_NAME> in the legend  
+           - position  
+              required: false  
+              type: top | right | bottom | left  
+              default: right  
+              description: The position in which the <FIELD_NAME> field's legend will be displayed  
+           - show  
+              required: false  
+              type: boolean  
+              default: false  
+              description: Controls whether the legend for <FIELD_NAME> will be shown or not  
+           - text  
+              required: false  
+              description: Controls the display of the text for the <FIELD_NAME> legend  
+              - formatter  
+                 required: false  
+                 type: Function  
+                 default: (value, domain, dataModelInstance) => val;  
+                 description: A function which is invoked for each domain value of the <FIELD_NAME> field. Its return value controls the text
+                              displayed for each domain value's legend item. The function is provided with a domain value, an array of all the 
+                              domain values of the <FIELD_NAME> field and the associated DataModel instance  
+           - repeatRange  
+              required: false  
+              type: boolean  
+              default: false  
+              description: Specifies whether to repeat or linearly distribute the color range over the legend items  
+           - ordering  
+              required: false  
+              description: Specifies how the legend items should be ordered for the <FIELD_NAME> field's legend  
+              - type  
+                 required: false  
+                 type: natural | alphabetical | field | custom  
+                 default: natural  
+                 description: Specifies what kind of comparison should be used to order the legend items  
+              - direction  
+                 required: false  
+                 type: asc | desc  
+                 default: asc  
+                 description: Specifies whether the legend items should be arranged in ascending or descending order after comparison  
+              - field  
+                 required: false  
+                 description: Only used when the ordering type is "field". Allows specifying the field and aggregation function which should 
+                              be used to order the legend items of the <FIELD_NAME> field's legend  
+                 - name  
+                    required: true  
+                    type: string  
+                    description: The name of the field whose values will be used when ordering the legend items for <FIELD_NAME>  
+                 - aggregation  
+                    required: true  
+                    type: sum | min | max | avg | count | std  
+                    description: The name of the aggregation function which will be used when ordering the legend items for <FIELD_NAME>  
+              - custom  
+                 required: false  
+                 type: string[]  
+                 default: []  
+                 description: Only used when the ordering type is "custom". Allows specifying an array of domain values which will 
+                              be used when ordering the legend items of <FIELD_NAME>  
+
+ interactionConfig  
+
+  > 
+     - <SOURCE_BEHAVIOUR_NAME>   
+        type: Object  
+        - target  
+           type: Object  
+           description: Configures interactions for target components when behavioural action <SOURCE_BEHAVIOUR_NAME>
+                        is triggered on the legend  
+           - layer  
+              type: Object  
+              - <TARGET_BEHAVIOUR_NAME>  
+                 - sideEffects  
+                    type: Object  
+                    - plot-highlighter  
+                       type: plotHighlighterConfig  
+                       description: Side Effect configuration  
+        - sideEffects  
+           type: Object  
+           description: Applies side effects on legend when <SOURCE_BEHAVIOUR_NAME> is triggered in legend  
+           - legend-highlighter  
+              type: legendHighlighterConfig  
+              description: Side Effect configuration  
+
+ legendHighlighterConfig  
+
+  > 
+     - enabled   
+        type: boolean  
+        description: Enables or disables the side effect  
+     - rules  
+        type: Array<Object>  
+        description: Array of rules  
+        - target  
+           type: string  
+           description: Sets the target set where the styles will be applied. Supported values are entrySet and exitSet  
+        - className  
+           type: string  
+           description: Sets a classname on legend items  
+
+  * Usage
+
+  ```javascript
+   canvas.config({
+     legend: {
+       position: "right",
+       color: {
+         item: {
+           text: {
+             orientation: "top",
+           },
+         },
+       },
+     },
+   });
+  ```
+
+  </details>
+
+  <details>
+    <summary><b><i>Facets</i></b></summary>
+ 
+  ### rows / columns
+
+  > 
+     - facets   
+        type: Object  
+        description: Row/column facet configuration  
+        - show  
+           type: boolean  
+           description: Whether to show row facets or not  
+        - format  
+           type: Function  
+           description: Formats the facet values  
+        - className  
+           type: string  
+           description: Class name to be set on the facet value dom element  
+        - labels  
+           type: Object  
+           description: Label configuration  
+           - align  
+              type: string  
+              description: Specifies the text alignment of the facet value  
+        - fields    
+           type: Object  
+           description: Field level facet config. Object having key as the  name of the field and value as the facet configuration of that
+                        field. All configuration parameters which are supported in root row facet config are supported in field level config  
+           - ordering: facetOrderConfig  
+
+ facetOrderConfig  
+
+  > 
+     - type   
+        type: string  
+        description: Type of sorting. Supported values are natural, alphabetical, field, custom and nested  
+     - direction   
+        type: string  
+        description: Determines the direction in which facet values will be sorted. Supported values are asc, desc  
+     - field   
+        type: Object  
+        description: Sorts the field with respect to another field  
+        - name  
+           type: string  
+           description: Name of the field  
+        - aggregation  
+           type: string  
+           description: Aggregation function. sum | avg | max | min  
+     - values   
+        type: Array<string | number>  
+        description: Custom order of facet values  
+     - nested   
+        required: false  
+        description: Sorts the facets of the field with respect to another field by applying the sort to each facet independent of other 
+                     facets at the same level  
+        - path  
+           required: false  
+           type: Object[]  
+           default: []  
+           description: An ordered list of facet field names and values to narrow down the exact unit to which the sorting will be applied  
+        - field  
+           required: true  
+           description: The field by which to sort and the aggregation function to apply onto it  
+           - name  
+              required: true  
+              type: string  
+              description: Name of the field  
+           - aggregation  
+              required: true  
+              type: sum | min | max | avg | count | std  
+              description: The aggregation function to be applied to the field  
+
+  * Usage
+
+  ```javascript
+   canvas.config({
+     rows: {
+      facets: {
+        show: true,
+        labels: {
+          align: "left",
+        },
+        className: "abc-rows",
+      }
+     }
+   });
+  ```
+ 
+  </details>
+
+  <details>
+    <summary><b><i>GridLine</i></b></summary>
+
+  > 
+     - gridlines   
+        required: false  
+        type: Object  
+        description: Configuration of horizontal and vertical gridlines  
+        - x  
+           required: false  
+           type: Object  
+           description: Configuration to show vertical grid lines  
+           - show  
+              required: false  
+              type: boolean  
+              default: false  
+              description: If value is false, it will hide the x-gridlines  
+        - y  
+           required: false  
+           type: Object  
+           description: Configuration to show horizontal grid lines  
+           - show  
+              required: false  
+              type: boolean  
+              default: true  
+              description: If value is false, it will hide the y-gridlines  
+        - color    
+           required: false  
+           type: string  
+           default: '#f3f3f3'  
+           description: One can change the default gridline color  
+        - show    
+           required: false  
+           type: boolean  
+           default: true  
+           description: Shows or hides all gridlines on the canvas  
+  
+  * Usage
+
+  ```javascript
+   canvas.config({
+     gridLines: {
+       x: {
+        show: true,
+       },
+     },
+   });
+  ```
+
+  </details>
+
+  <details>
+    <summary><b><i>GridBand</i></b></summary>
+   
+  > 
+     - gridBands   
+        required: false  
+        type: Object  
+        description: Axis-wise gridband configuration  
+        - x  
+           required: false  
+           type: Object  
+           description: Configuration to show vertical grid bands  
+           - show  
+              required: false  
+              type: boolean  
+              default: false  
+              description: If value is false, it will hide the x-gridbands  
+        - y  
+           required: false  
+           type: Object  
+           description: Configuration to show horizontal grid bands  
+           - show  
+              required: false  
+              type: boolean  
+              default: true  
+              description: If value is false, it will hide the y-gridbands  
+  
+  * Usage
+
+  ```javascript
+   canvas.config({
+     gridBands: {
+       x: {
+        show: true,
+       },
+     },
+   });
+  ```
+
+  </details>
+
+  <details>
+    <summary><b><i>Interactions</i></b></summary>
+  
+  
+  
+  </details>
+  
+  <details>
+    <summary><b><i>Axis</i></b></summary>
+
+  > 
+     - axes   
+        required: false  
+        type: Object  
+        description: Configures various aspects of axis  
+        - x/y (for both x or y)  
+           required: false  
+           type: Object  
+           description: Configures a certain axis (x or y)  
+           - name  
+              required: false  
+              type: string  
+              description: Custom axis name  
+           - show  
+              required: false  
+              type: boolean  
+              default: true  
+              description: Show/hide the axis  
+           - showAxisName  
+              required: false  
+              type: boolean  
+              default: true  
+              description: Show/hide the axis name  
+           - axisNamePadding  
+              required: false  
+              type: number  
+              default: 7  
+              description: Padding between the axis name and the ticks  
+           - padding  
+              required: false  
+              type: number  
+              default: 0.3  
+              description: Padding between the ticks of the axis between 0-1  
+           - showInnerTicks  
+              required: false  
+              type: boolean  
+              default: true  
+              description: Show/hide the ticks  
+           - numberOfTicks  
+              required: false  
+              type: number  
+              description: Number of ticks for an axis, number passed is a hint, not an upper bound on the number of returned ticks  
+           - tickFormat  
+              required: false  
+              type: Function  
+              default: (currentTick, index, allTicks) => `$${currentTick}`  
+              description: Format each tick label for an axis  
+           - labels  
+              required: false  
+              type: Object  
+              default: { rotation: 0 }  
+              description: Axis label configuration  
+              - rotation  
+                 type: boolean  
+                 description: Rotation angle of axis labels (-180 to 180)  
+           - alignZeroLine  
+              type: boolean  
+              default: true  
+              description: When dual axis is rendered, muze aligns the zero line of both the axis  
+           - domain  
+              type: Array<Number | null>  
+              description: Sets the minimum and maximum domain value for the axis. When null is present, muze sets the minimum/maximum
+                           domain value from the data  
+           - interpolator  
+              type: string  
+              description: Scale type of the axis. Only works for continuous axis. Supported values are linear, log and pow  
+           - fields  
+              type: Object  
+              description: Field level axis configuration  
+              - [fieldName]  
+                 type: string  
+                 description: All configuration parameters from root axis config are supported here  
+                 - ordering: axisOrderConfig  
+
+ axisOrderConfig  
+
+  > 
+     - type   
+        type: string  
+        description: Type of sorting. Supported values are natural, alphabetical, field, custom  
+     - direction  
+        type: string  
+        description: Determines the direction in which domain will be sorted. Supported values are asc, desc  
+     - field  
+        type: Object  
+        description: Sorts the field with respect to another field  
+        - name  
+           type: string  
+           description: Name of the field  
+        - aggregation  
+           type: string  
+           description: Aggregation function. sum | avg | max | min  
+     - values  
+        type: Array<string | number>  
+        description: Custom domain order  
+  
+  * Usage
+
+  ```javascript
+   canvas.config({
+     axes: {
+       x: {
+        tickFormat: (dataInfo) => {
+          const m = moment(new Date(dataInfo.rawValue));
+          return m.format("MMM Mo YYYY");
+        },
+       },
+     },
+   });
+  ```
+
+  </details>
+
+  <details>
+    <summary><b><i>ScrollBar</i></b></summary>
+
+  > 
+     - scrollBar   
+        required: false  
+        type: Object  
+        description: Configures various aspects of chart scrollBar  
+        - vertical  
+           required: false  
+           type: Object  
+           - align  
+              required: true  
+              type: string  
+              default: right ## other option: left  
+              description: Specifies the position of the vertical scrollbar  
+        - horizontal  
+           required: false  
+           type: Object  
+           - align  
+              required: true  
+              type: string  
+              default: bottom ## other option: top  
+              description: Specifies the position of the horizontal scrollbar  
+        - thickness  
+           required: false  
+           type: number  
+           default: 10  
+           description: Controls thickness of the scrollbar  
+        - speed  
+           required: false  
+           type: number  
+           default: 2  
+           description: Controls the speed of the scrollbar  
+  
+  * Usage
+
+  ```javascript
+   canvas.config({
+     scrollBar: {
+       thickness: 6,
+       vertical: {
+        align: "left",
+       },
+     },
+   });
+  ```
+
+  </details>
+
+  <details>
+    <summary><b><i>Sorting Direct Manipulation</i></b></summary>
   </details>
 
  </blockquote>  
