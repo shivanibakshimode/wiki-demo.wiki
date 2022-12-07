@@ -1316,6 +1316,10 @@ List of configurations of all types of layers present in Muze,
               required: false  
               type: string | Function (encodingValue)  
               description: Returns the color value of the plot element  
+        - backgroundColor:  
+           required: false  
+           type: string // Field name  
+           description: Background color configuration   
         - detail:  
            required: false  
            type: Array<string>  
@@ -2024,6 +2028,10 @@ To access operators,
            type: individualLegendConfig  
            default: default of individualLegendConfig  
            description: Specific configuration which applies to a particular type of legend only  
+        - backgroundColor
+           required: false
+           type: backgroundColorConfig  
+           description: Specific configuration which applies to a legend with background color  
 
  individualLegendConfig  
 
@@ -2130,6 +2138,16 @@ To access operators,
               type: boolean  
               default: false  
               description: Specifies whether to repeat or linearly distribute the color range over the legend items  
+           - splitBy  
+              required: false  
+              type: Object { field: field, values: values }  
+              description: This field creates separate legends  
+              - field  
+                 type: string  
+                 description: Name of the field to be split by  
+              - values  
+                 type: Object  
+                 description: Configuration for the separate color legends  
            - ordering  
               required: false  
               description: Specifies how the legend items should be ordered for the <FIELD_NAME> field's legend  
@@ -2201,6 +2219,31 @@ To access operators,
         - className  
            type: string  
            description: Sets a classname on legend items  
+
+ backgroundColorConfig  
+
+  > 
+     - fields  
+        required: false  
+        description: Field specific configuration for the field items shown in the legend  
+        - <FIELD_NAME>  
+           required: false  
+           description: Configuration specific to the <FIELD_NAME> field's legend item  
+           - title  
+              required: false  
+              type: string | undefined  
+              default: undefined  
+              description: The title used to display the <FIELD_NAME> in the legend  
+           - splitBy  
+              required: false  
+              type: Object { field: field, values: values }  
+              description: This field creates separate legends  
+              - field  
+                 type: string  
+                 description: Name of the field to be split by  
+              - values  
+                 type: Object  
+                 description: Configuration for the separate color legends  
 
   * Usage
 
@@ -2530,7 +2573,7 @@ To access operators,
            - fields  
               type: Object  
               description: Field level axis configuration  
-              - [fieldName]  
+              - <FIELD_NAME>  
                  type: string  
                  description: All configuration parameters from root axis config are supported here  
                  - ordering: axisOrderConfig  
@@ -2647,7 +2690,7 @@ To access operators,
   > 
      - enableDirectSort  
         type: boolean  
-        description: This enables or disables direct sort manipulation for all components  
+        description: This enables or disables direct sort manipulation for all components
 
   **Sorting by row header values**
 
@@ -2731,6 +2774,8 @@ To access operators,
   ```
 
   ![Sort by row header value](https://codaio.imgix.net/docs/yOMIfy8VBY/blobs/bl-hnOCXKEBac/4dc547b46f90c508dec5b4c673b3d0bd1e55aaaa19769b6b1a3156e501533af99230f0072b6cdf32e0d963aa6df3ab5b3479bc1ddbda8a716b721510bc60cec6b08efa12403890b965e141a5f8dcae2456f3f14bf2ab63b6ab9acbc1acac0a7fb1a5bfc6?auto=format%2Ccompress&fit=max)
+
+  #
 
   **Sorting by the innermost pivot table values**
 
@@ -3038,13 +3083,16 @@ To access operators,
   <details>
     <summary><b><i>Theme</i></b></summary>
 
+  Previously, the muze used its default CSS styles always, and it was hard to use and switch between different styles. Through the theme config, different CSS styles can be used in Muze
+
+  * Syntax  
   A theme is an object which holds all the information about the theme as follows:
 
   ```javascript
-   export interface Theme {
-    name: string;
-    className: string;
-    font: {
+    export interface Theme {
+     name: string;
+     className: string;
+     font: {
       ...FontMetrics
       components: {
         axis?: {
@@ -3054,27 +3102,37 @@ To access operators,
         facets?: FontMetrics; // Facet labels
         textLayer?: FontMetrics; // Labels of a text encoding
       }
-    },
-    loadCSS: (theme: Theme) => void;
-   }
-
-
- > 
-     - name   
-        required: false  
-        type: Object  
-        description: Configures various aspects of chart scrollBar  
-        - vertical  
-           required: false  
-           type: Object  
+     },
+     loadCSS: (theme: Theme) => void;
+    }
      
-   export interface FontMetrics {
-    fontSize: string;
-    fontFamily: string;
-    fontWeight: string;
+    export interface FontMetrics {
+     fontSize: string;
+     fontFamily: string;
+     fontWeight: string;
     fontStyle: string;
    }
   ```
+
+  > 
+     - name   
+        type: string  
+        description: The theme name should be unique among the themes registered in the muze  
+     - className   
+        type: string  
+        description: The className is the root CSS class name that is being used in the style file to target elements and 
+                     it separates theme CSS and helps to avoid overlapping styles among themes  
+     - font   
+        type: Object  
+        description: The muze uses labelManager to calculate text dimensions and it needs the correct font info. 
+                     As it will be very expensive to extract font info from computed styles, hence the user 
+                     needs to provide the font info which is being used in the theme CSS. These font metrics 
+                     values should be the same as the underlying theme CSS  
+      - loadCSS   
+        type: Function  
+        description: The user should load the theme CSS files in this function. The CSS file could be 
+                     loaded by adding the <link> tag into the <head>  tag   
+     
     
   Then, the theme can be registered and loaded through the theme config
   ```javascript
@@ -3082,6 +3140,70 @@ To access operators,
     theme: TheThemeObject
    });
   ```
+
+  * Usage  
+  First, create a style file for the theme. Let’s assume our theme name is 'MyTheme' and the className for this theme is 'my-theme', then we need to write the CSS styles as follows:
+
+  ```javascript
+   .my-theme {
+     .muze-ticks {
+        font-family: "Graphik", Helvetica, sans-serif !important;
+        font-size: 11px !important;
+        fill: #63656e !important;
+        font-variant-numeric: tabular-nums;
+     }
+
+     .muze-axis-name {
+        font-family: "Graphik", Helvetica, sans-serif !important;
+        font-size: 11px !important;
+        font-weight: 400 !important;
+     }
+   }  
+  ```
+
+  > If you notice, the whole styles are scoped with .my-theme class name so that, the theme styles do not collide with other theme styles.
+
+  > If the theme styles file is written in  SASS or less etc formats, then it needs to be compiled down to .css file so that the browser can consume it.
+
+  Now, let’s register and load the theme into Muze: 
+
+  ```javascript
+   // Here, the URL could be any CSS file URL. It could be a relative or absolute URL.
+   const themeStylesURL = "https://exaple.com/styles.css";
+   canvas.config({
+    theme: {
+     name: "MyTheme",
+     className: "my-theme"
+     font: {
+      fontSize: "11px",
+      fontFamily: '"Graphik", Helvetica, sans-serif',
+      fontWeight: "400",
+      fontStyle: "normal"
+     },
+     loadCSS: () => {
+      const linkElement = this.document.createElement('link');
+      linkElement.setAttribute('rel', 'stylesheet');
+      linkElement.setAttribute('type', 'text/css');
+      linkElement.setAttribute('href', themeStylesURL);
+      const head = document.getElementsByTagName('head')[0];
+      head.appendChild(linkElement);
+     }
+    }
+   });
+  ```
+
+  #
+
+  > There are some in-built themes provided by muze:
+>   1. MuzeLight theme
+>   2. ModeLight theme
+>   These themes can be loaded as follows:
+>   ```javascript
+>    canvas.config({
+>     theme: muze.Themes.ModeLight // or muze.Themes.MuzeLight
+>    });
+>   ```
+>   If there is no theme loaded, the `muze.Themes.MuzeLight` is used by default.
 
   </details>
 
