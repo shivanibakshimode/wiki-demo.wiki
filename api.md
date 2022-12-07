@@ -2499,6 +2499,15 @@ To access operators,
               type: Function  
               default: (currentTick, index, allTicks) => `$${currentTick}`  
               description: Format each tick label for an axis  
+           - tickInterval
+               type: Object { step: step, multiplier: multiplier }  
+               description: Custom tick interval  
+               - step  
+                  type: string  
+                  description: The base interval. Example: "year", "month", "day", "week", etc  
+               - multiplier  
+                  type: number  
+                  description: The multiplier of the base interval. Example: every 3 days  
            - labels  
               required: false  
               type: Object  
@@ -2555,6 +2564,7 @@ To access operators,
   * Usage
 
   ```javascript
+   // tickFormat
    canvas.config({
      axes: {
        x: {
@@ -2564,6 +2574,18 @@ To access operators,
         },
        },
      },
+   });
+
+   // tickInterval
+   canvas.config({
+    axes: {
+      x: {
+       tickInterval: {
+         step: "day",
+         multiplier: 3
+       }
+      }
+    }
    });
   ```
 
