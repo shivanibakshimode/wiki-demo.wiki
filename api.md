@@ -2043,7 +2043,7 @@ To access operators,
   > 
      - legend   
         required: false  
-        type: Object { position: position, color: color, shape: shape, size: size } 
+        type: Object { position: position, color: color, shape: shape, size: size, backgroundColor: backgroundColor } 
         description: Configures various aspects of legend  
         - position  
            required: false  
@@ -2057,7 +2057,7 @@ To access operators,
            description: Specific configuration which applies to a particular type of legend only  
         - backgroundColor
            required: false
-           type: backgroundColorConfig  
+           type: individualLegendConfig  
            description: Specific configuration which applies to a legend with background color  
 
  individualLegendConfig  
@@ -2207,6 +2207,31 @@ To access operators,
                  description: Only used when the ordering type is "custom". Allows specifying an array of domain values which will 
                               be used when ordering the legend items of <FIELD_NAME>  
 
+> Along with other fields, splitBy can be used with two unique field names, namely, MeasureNames and MeasureValues which can be specified as follows:
+> ```javascript
+>  legend: {
+>   color: {
+>     fields: {
+>       MeasureValues: {
+>        splitBy: {
+>         field: 'MeasureNames',
+>         // Configure the separate color legends.
+>         values: {
+>          Sales: {
+>           range: 'category10'
+>          },
+>          Quantity: {
+>           show: false,
+>           range: 'category10'
+>          },
+>         }
+>        }
+>       }
+>     }
+>   }
+>  }
+> ```
+
  interactionConfig  
 
   > 
@@ -2246,31 +2271,6 @@ To access operators,
         - className  
            type: string  
            description: Sets a classname on legend items  
-
- backgroundColorConfig  
-
-  > 
-     - fields  
-        required: false  
-        description: Field specific configuration for the field items shown in the legend  
-        - <FIELD_NAME>  
-           required: false  
-           description: Configuration specific to the <FIELD_NAME> field's legend item  
-           - title  
-              required: false  
-              type: string | undefined  
-              default: undefined  
-              description: The title used to display the <FIELD_NAME> in the legend  
-           - splitBy  
-              required: false  
-              type: Object { field: field, values: values }  
-              description: This field creates separate legends  
-              - field  
-                 type: string  
-                 description: Name of the field to be split by  
-              - values  
-                 type: Object  
-                 description: Configuration for the separate color legends  
 
   * Usage
 
