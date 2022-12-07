@@ -1498,23 +1498,50 @@ Common configurations for all layer types,
 * **textEncoding**
 
 >
-     - field:  
+     - field  
         type: string  
         description: Sets the text encoding field of the texts  
-     - formatter:    
+     - formatter    
         required: false  
         type: Function  
         default: 1000  
         description: Returns the formatted value of the text  
-     - labelPlacement:   
+     - labelPlacement   
         type: Object  
         description: Position of labels with respect to mark  
-        - anchor:  
+        - anchor  
            type: Array<string>  
            description: Ordered list of possible locations of the labels. For example, ['top-outside', 'center']
                         will try to place the labels first at top-outside position then center else none.
                         Supported values are: outside-top, outside-right, outside-bottom, outside-left, inside-top,
-                        inside-right, inside-bottom, inside-left
+                        inside-right, inside-bottom, inside-left  
+     - filter  
+        type: Function (filterFnType) 
+        description: Enables users to decide what text labels to show or what text labels to hide. 
+                     After this filter is called, the Voronoi algorithm is also applied  
+     - removeCollision  
+        type: boolean  
+        description: If removeCollision is true, then the voronoi or thinning will be applied otherwise it will not be applied  
+
+> If the filter function is used and if the removeCollision is true, the filter function will be applied first and then the voronoi will be applied on filtered texts but if removeCollision is false, then the filtered text labels will be finalized.
+
+* **filterFnType**
+
+>
+     - dataInfo  
+        type: Object { rowData: rowData, rowId: rowId } 
+        description: It contains data-related info  
+        - rowData  
+           description: Contains all the field row data  
+        - rowId  
+           description: The row id  
+     - contextInfo     
+        type: Object { context: context, dm: dm }  
+        description: It contains context related info  
+        - context
+           description: The layer instance
+        - dm
+           description: The layer data. Please dispose any created child datamodel from it
 
 * **interactionConfig**
 
