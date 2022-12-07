@@ -3036,6 +3036,56 @@ To access operators,
   </details>
 
   <details>
+    <summary><b><i>Theme</i></b></summary>
+
+  A theme is an object which holds all the information about the theme as follows:
+
+  ```javascript
+   export interface Theme {
+    name: string;
+    className: string;
+    font: {
+      ...FontMetrics
+      components: {
+        axis?: {
+         ticks?: FontMetrics; // Axis ticks
+         name?: FontMetrics; // Axis name
+        },
+        facets?: FontMetrics; // Facet labels
+        textLayer?: FontMetrics; // Labels of a text encoding
+      }
+    },
+    loadCSS: (theme: Theme) => void;
+   }
+
+
+ > 
+     - name   
+        required: false  
+        type: Object  
+        description: Configures various aspects of chart scrollBar  
+        - vertical  
+           required: false  
+           type: Object  
+     
+   export interface FontMetrics {
+    fontSize: string;
+    fontFamily: string;
+    fontWeight: string;
+    fontStyle: string;
+   }
+  ```
+    
+  Then, the theme can be registered and loaded through the theme config
+  ```javascript
+   canvas.config({
+    theme: TheThemeObject
+   });
+  ```
+
+  </details>
+
+  <details>
     <summary><b><i>Pagination</i></b></summary>
 
   > 
