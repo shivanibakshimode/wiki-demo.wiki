@@ -2478,7 +2478,9 @@ canvas.config({
     color: {
       item: {
         text: {
-          orientation: "top",
+          formatter: (dataInfo) => {
+            return `${dataInfo.formattedValue}formatted text`;
+          }
         },
       },
     },
